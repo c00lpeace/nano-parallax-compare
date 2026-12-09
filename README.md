@@ -5,6 +5,6 @@
 - `/` — 비교 허브 페이지
 - `/muse/` — 무새판 (Muse Spark, 수채화풍 래스터, 호스팅 아티팩트에서 내보낸 단일 파일)
 - `/codex/` — Codex판 (PC Codex, GPT-6.2 Sol, 인라인 SVG 단일 HTML)
-- `/claude/` — Opus판 자리. 현재 준비 중이며, 완성되면 Opus판 페이지로 교체합니다.
+- `/claude/` — Opus판 (PC Claude Code, claude-opus-5-5, 인라인 SVG 단일 HTML, 59,080바이트)
 
 스킬: google-gemini/demolab `nano-banana-parallax` 5단계 워크플로우. 세 버전 모두 Gemini API 키 없이 만들었으며, 나노 바나나 3 투명 레이어 생성은 쓰지 않았습니다.

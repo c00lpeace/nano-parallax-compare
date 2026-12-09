@@ -2,37 +2,864 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Opus판 준비 중 — 2026 서울빛초롱축제 패럴랙스 3종 비교</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>2026 서울빛초롱축제 | 청계천, 빛의 밤</title>
+<meta name="description" content="2026.12.11 ~ 2027.1.31, 청계천에서 열리는 서울빛초롱축제. 서울의 낭만: 빛의 교향곡.">
+<!--
+  제작 메모 (정직성 고지)
+  - 이 페이지의 모든 이미지 레이어(배경 z-scene, 중경 z-mid, 근경 z-near)는 손으로 작성한 인라인 SVG 일러스트입니다.
+    Nano Banana 3(Gemini) 이미지 생성 결과물이 아니며, 실제 축제 사진도 아닙니다.
+  - API 키가 없어 layer_pipeline.mjs, qa_capture.mjs, check-contrast는 실행하지 않았습니다.
+    대비와 가림 여부는 레이아웃 계산과 브라우저 렌더 확인으로 대신 점검했습니다.
+  - 스타일 앵커: 부드러운 수채 느낌 그라디언트의 플랫 일러스트, 따뜻한 등불 빛, 깊은 남색 밤.
+  - 미확인: 축제 운영 시간, 세부 전시 구간, 네 악장의 공식 명칭, 주제의 공식 한글 표기("서울의 낭만: 빛의 교향곡"은 브리프를 옮긴 표현).
+  - 외부 리소스 없음: 시스템 글꼴만 사용, 모든 그림은 이 파일 안의 SVG입니다.
+-->
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif; background: #f4f5f7; color: #1a1a1a; line-height: 1.6; }
-  header { background: #14264a; color: #ffffff; padding: 40px 20px 32px; }
-  header .inner, main { max-width: 960px; margin: 0 auto; }
-  header h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.3; }
-  header p { margin: 0; color: #d7deeb; font-size: 16px; }
-  main { padding: 28px 20px 48px; }
-  .box { background: #ffffff; border: 1px solid #d5d9e0; border-radius: 8px; padding: 24px; }
-  .box p { margin: 0 0 12px; font-size: 16px; }
-  .box p:last-child { margin-bottom: 0; }
-  a.btn { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 24px; background: #14264a; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 16px; margin-top: 8px; }
-  a.btn:hover, a.btn:focus-visible { background: #1e3a6e; }
-  a.btn:focus-visible { outline: 3px solid #f2c184; outline-offset: 2px; }
+:root{
+  --ink:#FFF4E0;
+  --ink-2:#E8E0CF;
+  --amber:#FFC978;
+  --night:#0B1633;
+  --deep:#070D22;
+  --font:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Nanum Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--deep);color:var(--ink);-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{margin:0;font-family:var(--font);background:var(--deep);color:var(--ink)}
+symbol{overflow:visible}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+#spacer{height:760vh}
+#stage{position:fixed;inset:0;overflow:hidden;background:var(--deep);contain:layout paint}
+.scene{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.scene.is-active{visibility:visible}
+.frame{position:absolute;left:var(--fl,-4vw);top:var(--ft,-4vh);width:var(--fw,108vw);height:var(--fh,108vh)}
+.plane{position:absolute;inset:0;transform:translate3d(0,0,0)}
+.z-scene{z-index:1}
+.z-mid{z-index:2}
+.z-near{z-index:3}
+.art{display:block;width:100%;height:100%;overflow:visible}
+
+/* 문구: 항상 세 평면보다 위(z-index 6) */
+.copy{position:absolute;z-index:6;color:var(--ink);text-shadow:none}
+.copy h2{margin:0;font-weight:800;font-size:clamp(1.6rem,min(3.4vw,5.8dvh),3.6rem);line-height:1.18;letter-spacing:-.02em;word-break:keep-all;color:var(--ink)}
+.copy p{margin:clamp(10px,2dvh,20px) 0 0;font-size:clamp(.95rem,min(1.22vw,2.1dvh),1.2rem);line-height:1.7;color:var(--ink-2);word-break:keep-all;max-width:34em}
+.copy--cover{left:0;right:0;top:12dvh;margin:0 auto;width:min(92vw,1200px);text-align:center}
+.copy--cover .cover-title{margin:0;font-size:clamp(3.25rem,min(9.6vw,15dvh),10rem);font-weight:800;letter-spacing:-.035em;line-height:1.02;color:var(--ink);white-space:nowrap}
+.copy--cover .cover-head{margin:clamp(12px,2.2dvh,24px) 0 0;font-size:clamp(1.25rem,min(2.4vw,4dvh),2.4rem);font-weight:700;line-height:1.3;color:var(--ink);max-width:none;letter-spacing:-.01em}
+.copy--cover .cover-intro{margin:clamp(8px,1.6dvh,16px) auto 0}
+.copy--cover .cover-date{margin:clamp(12px,2.4dvh,26px) 0 0;font-size:clamp(1rem,min(1.5vw,2.6dvh),1.5rem);font-weight:700;line-height:1.4;color:var(--amber);max-width:none;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.copy--s2{left:8vw;top:15dvh;width:min(38vw,560px)}
+.copy--s3{left:0;right:0;top:11dvh;margin:0 auto;width:min(58vw,720px);text-align:center}
+.copy--s3 p{margin-left:auto;margin-right:auto}
+.copy--s4{right:8vw;top:14dvh;width:min(36vw,540px)}
+.copy--s5{left:8vw;top:21dvh;width:min(38vw,560px)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(16px,3dvh,30px)}
+
+/* 모서리 헤더: p = 0에서는 숨김 */
+#chrome{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:clamp(18px,3.2dvh,34px) clamp(20px,3.4vw,48px) 0;pointer-events:none;opacity:0;visibility:hidden}
+#chrome > *{pointer-events:auto}
+.wordmark{font:inherit;font-weight:800;font-size:clamp(1rem,min(1.2vw,2.2dvh),1.2rem);letter-spacing:-.01em;color:var(--ink);background:none;border:0;padding:.4em 0;cursor:pointer}
+.chrome-actions{display:flex;gap:10px}
+.btn{font:inherit;font-weight:700;font-size:clamp(.85rem,min(1vw,1.8dvh),1rem);line-height:1.2;padding:.66em 1.15em;border-radius:10px;border:1.5px solid transparent;cursor:pointer}
+.btn--solid{background:#FFC978;color:#1A1430;border-color:#FFC978}
+.btn--solid:hover{background:#FFD796;border-color:#FFD796}
+.btn--line{background:#0D1631;color:var(--ink);border-color:#E8E0CF}
+.btn--line:hover{background:#18224A}
+.btn:focus-visible,.wordmark:focus-visible{outline:2px solid #FFC978;outline-offset:3px}
+
+/* 대화상자 */
+dialog{padding:0;border:1px solid #3A4570;border-radius:16px;background:#111A35;color:#F3ECDD;width:min(560px,92vw);max-height:86dvh}
+dialog::backdrop{background:rgba(4,8,20,.74)}
+.dlg{padding:clamp(22px,4vw,36px);font-size:1rem;line-height:1.7}
+.dlg h2{margin:0 0 12px;font-size:1.5rem;line-height:1.3;color:#FFF4E0}
+.dlg h3{margin:22px 0 6px;font-size:1.05rem;color:#FFC978}
+.dlg p{margin:0 0 10px;word-break:keep-all}
+.dlg dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
+.dlg dt{font-weight:700;color:#FFC978}
+.dlg dd{margin:0;word-break:keep-all}
+.dlg .note{font-size:.92rem;color:#D9D1C0}
+.dlg form{margin-top:20px;text-align:right}
+
+#stage-loader{position:fixed;inset:0;z-index:60;background:var(--deep);transition:opacity .45s ease}
+#stage-loader.is-done{opacity:0;pointer-events:none}
+.is-shot #stage-loader{display:none}
+.is-reduced #stage-loader{transition:none}
+
+@media (max-width:760px){
+  .copy--s2,.copy--s3,.copy--s4,.copy--s5{left:6vw;right:6vw;width:auto;top:13dvh;text-align:left;margin:0}
+  .copy--s3 p{margin-left:0}
+  .copy--cover .cover-title{font-size:12vw}
+  .copy--cover{top:14dvh}
+}
+@media (prefers-reduced-motion:reduce){
+  #stage-loader{transition:none}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="inner">
-    <h1>Opus판 준비 중</h1>
-    <p>PC Claude Code (claude-opus-5-5)가 지금 서울빛초롱축제 패럴랙스 페이지를 만들고 있는 중입니다.</p>
+
+<!-- 공용 정의: 그라디언트, 패턴, 등불 심볼 -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="skyDusk" gradientUnits="userSpaceOnUse" x1="0" y1="-80" x2="0" y2="625">
+      <stop offset="0" stop-color="#0A1636"/><stop offset=".55" stop-color="#17235A"/><stop offset=".78" stop-color="#2E2E68"/><stop offset=".9" stop-color="#6A3F68"/><stop offset="1" stop-color="#C27650"/>
+    </linearGradient>
+    <linearGradient id="waterDusk" gradientUnits="userSpaceOnUse" x1="0" y1="620" x2="0" y2="900">
+      <stop offset="0" stop-color="#4A3566"/><stop offset=".22" stop-color="#2A2A5C"/><stop offset="1" stop-color="#0C1533"/>
+    </linearGradient>
+    <linearGradient id="skyNight" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="480">
+      <stop offset="0" stop-color="#070F2A"/><stop offset=".7" stop-color="#0F1B44"/><stop offset="1" stop-color="#1C2758"/>
+    </linearGradient>
+    <linearGradient id="waterNight" gradientUnits="userSpaceOnUse" x1="0" y1="470" x2="0" y2="900">
+      <stop offset="0" stop-color="#1B2656"/><stop offset="1" stop-color="#08112C"/>
+    </linearGradient>
+    <linearGradient id="skyWinter" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="480">
+      <stop offset="0" stop-color="#0A1430"/><stop offset=".65" stop-color="#16214C"/><stop offset="1" stop-color="#2A3262"/>
+    </linearGradient>
+    <linearGradient id="skyFinale" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="600">
+      <stop offset="0" stop-color="#060D26"/><stop offset=".6" stop-color="#111D4A"/><stop offset="1" stop-color="#2B2B62"/>
+    </linearGradient>
+    <linearGradient id="cityNight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#151C46"/><stop offset="1" stop-color="#0A1130"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset="0" stop-color="#FFD98C" stop-opacity=".7"/><stop offset=".25" stop-color="#FFB860" stop-opacity=".35"/><stop offset=".6" stop-color="#FF9E55" stop-opacity=".1"/><stop offset="1" stop-color="#FF9E55" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bokeh">
+      <stop offset="0" stop-color="#FFC46A" stop-opacity=".5"/><stop offset=".72" stop-color="#FFB45E" stop-opacity=".32"/><stop offset=".88" stop-color="#FFA85A" stop-opacity=".14"/><stop offset="1" stop-color="#FFA85A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbCore" cx=".45" cy=".4" r=".6">
+      <stop offset="0" stop-color="#FFF3D2"/><stop offset=".55" stop-color="#FFC66E"/><stop offset="1" stop-color="#E58A44"/>
+    </radialGradient>
+    <linearGradient id="silkBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#193A80"/><stop offset=".5" stop-color="#4A7CCB"/><stop offset="1" stop-color="#193A80"/>
+    </linearGradient>
+    <linearGradient id="silkRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8E1F30"/><stop offset=".5" stop-color="#E2584F"/><stop offset="1" stop-color="#8E1F30"/>
+    </linearGradient>
+    <radialGradient id="silkLight">
+      <stop offset="0" stop-color="#FFEFC0" stop-opacity=".9"/><stop offset=".6" stop-color="#FFD07A" stop-opacity=".35"/><stop offset="1" stop-color="#FFD07A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="petal" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#E2557F"/><stop offset=".55" stop-color="#F7A3BC"/><stop offset="1" stop-color="#FFE4EC"/>
+    </linearGradient>
+    <linearGradient id="petalHi" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#F07D9C"/><stop offset="1" stop-color="#FFF0E6"/>
+    </linearGradient>
+    <radialGradient id="lampHalo">
+      <stop offset="0" stop-color="#FFE3A6" stop-opacity=".9"/><stop offset=".3" stop-color="#FFD58A" stop-opacity=".35"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pool">
+      <stop offset="0" stop-color="#FFC877" stop-opacity=".42"/><stop offset="1" stop-color="#FFC877" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGather">
+      <stop offset="0" stop-color="#FFF0C4" stop-opacity=".95"/><stop offset=".15" stop-color="#FFD27E" stop-opacity=".6"/><stop offset=".45" stop-color="#F7A35C" stop-opacity=".18"/><stop offset="1" stop-color="#F7A35C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stoneBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#303768"/><stop offset="1" stop-color="#1A1F42"/>
+    </linearGradient>
+    <linearGradient id="bank" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#262C5A"/><stop offset=".35" stop-color="#171C44"/><stop offset="1" stop-color="#0D1232"/>
+    </linearGradient>
+    <linearGradient id="pillarL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0A0E26"/><stop offset=".75" stop-color="#151A3E"/><stop offset=".93" stop-color="#2C2848"/><stop offset="1" stop-color="#4A3550"/>
+    </linearGradient>
+    <linearGradient id="pillarR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#0A0E26"/><stop offset=".8" stop-color="#151A3E"/><stop offset=".95" stop-color="#2C2848"/><stop offset="1" stop-color="#4A3550"/>
+    </linearGradient>
+    <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060B1E"/><stop offset=".8" stop-color="#0C1230"/><stop offset="1" stop-color="#141A3E"/>
+    </linearGradient>
+    <linearGradient id="archStone" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="900">
+      <stop offset="0" stop-color="#0C1230"/><stop offset=".5" stop-color="#141A3A"/><stop offset="1" stop-color="#262B55"/>
+    </linearGradient>
+    <linearGradient id="walk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1F2650"/><stop offset=".3" stop-color="#151B40"/><stop offset="1" stop-color="#0C1230"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD58A" stop-opacity=".95"/><stop offset="1" stop-color="#E9844E" stop-opacity=".8"/>
+    </linearGradient>
+    <pattern id="winA" width="36" height="30" patternUnits="userSpaceOnUse">
+      <rect x="5" y="6" width="6" height="8" fill="#FFD58A" opacity=".85"/><rect x="17" y="6" width="6" height="8" fill="#FFD58A" opacity=".22"/><rect x="29" y="6" width="5" height="8" fill="#9EC2FF" opacity=".45"/>
+      <rect x="5" y="20" width="6" height="8" fill="#FFD58A" opacity=".3"/><rect x="17" y="20" width="6" height="8" fill="#FFE2A8" opacity=".9"/><rect x="29" y="20" width="5" height="8" fill="#FFD58A" opacity=".12"/>
+    </pattern>
+    <pattern id="bulbs" width="72" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="36" cy="17" r="15" fill="#FFC36A" opacity=".22"/><circle cx="36" cy="17" r="5" fill="#FFE2A6"/>
+    </pattern>
+    <pattern id="cityDots" width="90" height="60" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="12" r="2" fill="#FFD58A" opacity=".9"/><circle cx="34" cy="8" r="1.6" fill="#9EC2FF" opacity=".7"/><circle cx="60" cy="18" r="2.2" fill="#FFC46A" opacity=".8"/><circle cx="80" cy="40" r="1.8" fill="#FFE6B0" opacity=".7"/>
+      <circle cx="22" cy="44" r="2.4" fill="#FFB070" opacity=".85"/><circle cx="50" cy="50" r="1.5" fill="#B7D0FF" opacity=".6"/><circle cx="70" cy="28" r="1.2" fill="#FFD58A" opacity=".5"/><circle cx="40" cy="30" r="1.4" fill="#FF9DB5" opacity=".6"/>
+    </pattern>
+
+    <!-- 청사초롱: 위는 청색, 아래는 홍색 비단 -->
+    <symbol id="chorong" viewBox="-100 -160 200 340" overflow="visible">
+      <circle cx="0" cy="0" r="150" fill="url(#halo)"/>
+      <path d="M0-160V-92" stroke="#2A1E1C" stroke-width="4"/>
+      <path d="M-30-92h60l10 14h-80z" fill="#3A2820"/>
+      <path d="M-50-78h100q12 34 0 72h-100q-12-38 0-72z" fill="url(#silkBlue)"/>
+      <path d="M-50-6h100q14 40-6 78h-88q-20-38-6-78z" fill="url(#silkRed)"/>
+      <ellipse cx="0" cy="-2" rx="42" ry="66" fill="url(#silkLight)"/>
+      <path d="M-50-6h100" stroke="#2A1E1C" stroke-width="3" opacity=".5"/>
+      <path d="M-40 72h80l-8 12h-64z" fill="#3A2820"/>
+      <path d="M0 84v56" stroke="#C83C45" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-8 136h16l-4 28h-8z" fill="#C83C45"/>
+    </symbol>
+    <!-- 연꽃등 -->
+    <symbol id="lotus" viewBox="-160 -130 320 200" overflow="visible">
+      <ellipse cx="0" cy="-10" rx="230" ry="150" fill="url(#halo)"/>
+      <ellipse cx="0" cy="52" rx="150" ry="18" fill="#1F5A45"/>
+      <ellipse cx="0" cy="47" rx="118" ry="10" fill="#2E7A58"/>
+      <g fill="url(#petal)">
+        <path d="M0 44C-34 14-30-36 0-84C30-36 34 14 0 44Z" transform="rotate(-62 0 44)"/>
+        <path d="M0 44C-34 14-30-36 0-84C30-36 34 14 0 44Z" transform="rotate(62 0 44)"/>
+        <path d="M0 44C-34 14-30-36 0-84C30-36 34 14 0 44Z" transform="rotate(-38 0 44)"/>
+        <path d="M0 44C-34 14-30-36 0-84C30-36 34 14 0 44Z" transform="rotate(38 0 44)"/>
+        <path d="M0 44C-34 14-30-36 0-84C30-36 34 14 0 44Z" transform="rotate(-17 0 44)"/>
+        <path d="M0 44C-34 14-30-36 0-84C30-36 34 14 0 44Z" transform="rotate(17 0 44)"/>
+      </g>
+      <path d="M0 44C-30 14-26-40 0-96C26-40 30 14 0 44Z" fill="url(#petalHi)"/>
+      <ellipse cx="0" cy="8" rx="60" ry="42" fill="url(#silkLight)"/>
+    </symbol>
+    <!-- 둥근 등 -->
+    <symbol id="orb" viewBox="-60 -60 120 120" overflow="visible">
+      <circle r="90" fill="url(#halo)"/>
+      <circle r="30" fill="url(#orbCore)"/>
+    </symbol>
+    <!-- 걷는 사람 실루엣 -->
+    <symbol id="walkA" viewBox="-30 -150 60 152" overflow="visible">
+      <circle cx="0" cy="-137" r="11"/>
+      <path d="M-14-124Q0-130 14-124L20-62Q0-56-20-62Z"/>
+      <path d="M-12-62L-16 0H-7L0-48L7 0H16L12-62Z"/>
+    </symbol>
+    <symbol id="walkB" viewBox="-30 -150 60 152" overflow="visible">
+      <path d="M-12-146Q0-156 12-146L11-138H-11Z"/>
+      <circle cx="0" cy="-134" r="10.5"/>
+      <path d="M-13-121Q0-127 13-121L17-40Q0-35-17-40Z"/>
+      <path d="M-9-40L-11 0H-4L0-30L4 0H11L9-40Z"/>
+      <path d="M-12-124H12V-114H-12ZM5-116H11V-90H5Z" fill="#B8414A"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="stage" aria-label="청계천 빛초롱 장면">
+
+  <!-- 장면: 표지. 해 질 녘 청계천 입구, 물 위로 번지는 빛 -->
+  <section class="scene" id="scene-cover" style="z-index:1" aria-label="표지">
+    <div class="frame">
+      <div class="plane z-scene">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><path id="s1city" d="M-700 624V470H-480V430H-360V480H-250V450H-140V500H-40V470H80V540H200V575H300V562H380V584H470V570H560V590H640V576H740V594H860V578H950V590H1040V572H1130V586H1230V560H1320V500H1400V450H1500V470H1580V400H1680V460H2300V624Z"/></defs>
+          <rect x="-700" y="-800" width="3000" height="1426" fill="url(#skyDusk)"/>
+          <g fill="#F3E6C8" opacity=".55">
+            <circle cx="90" cy="80" r="1.8"/><circle cx="210" cy="160" r="1.4"/><circle cx="330" cy="60" r="2"/><circle cx="980" cy="30" r="1.5"/><circle cx="1290" cy="70" r="1.8"/><circle cx="1420" cy="150" r="1.4"/><circle cx="1530" cy="60" r="2.1"/><circle cx="60" cy="260" r="1.4"/><circle cx="1500" cy="250" r="1.6"/><circle cx="640" cy="40" r="1.3"/>
+          </g>
+          <ellipse cx="800" cy="615" rx="780" ry="80" fill="#E7955A" opacity=".22"/>
+          <path fill="#262E63" d="M-700 622V380H-420V340H-300V400H-200V360H-60V430H40V390H150V470H240V540H330V520H420V548H520V530H610V552H700V536H790V556H880V530H960V548H1060V526H1150V545H1250V500H1330V420H1420V340H1520V390H1600V300H1700V380H2300V622Z"/>
+          <use href="#s1city" fill="#151C46"/>
+          <use href="#s1city" fill="url(#winA)" opacity=".75"/>
+          <rect x="-700" y="620" width="3000" height="1100" fill="url(#waterDusk)"/>
+          <ellipse cx="800" cy="760" rx="560" ry="170" fill="url(#halo)" opacity=".55"/>
+          <g fill="#FFCB7A">
+            <ellipse cx="800" cy="640" rx="120" ry="4" opacity=".55"/><ellipse cx="800" cy="668" rx="200" ry="5" opacity=".42"/><ellipse cx="790" cy="700" rx="280" ry="6" opacity=".32"/><ellipse cx="810" cy="740" rx="380" ry="7" opacity=".24"/><ellipse cx="800" cy="790" rx="500" ry="8" opacity=".17"/><ellipse cx="800" cy="850" rx="640" ry="9" opacity=".12"/>
+          </g>
+          <g fill="#FFD58A" opacity=".14">
+            <rect x="1440" y="626" width="6" height="140"/><rect x="1530" y="626" width="5" height="110"/><rect x="60" y="626" width="6" height="120"/><rect x="-10" y="626" width="5" height="90"/>
+          </g>
+        </svg>
+      </div>
+      <div class="plane z-mid">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M-700 668L735 627L770 632L60 1600H-700Z" fill="url(#bank)"/>
+          <path d="M2300 668L865 627L830 632L1540 1600H2300Z" fill="url(#bank)"/>
+          <path d="M-700 668L735 627L745 629L-700 702Z" fill="#2C3263"/>
+          <path d="M2300 668L865 627L855 629L2300 702Z" fill="#2C3263"/>
+          <path d="M-700 668L735 627M2300 668L865 627" stroke="#5A5590" stroke-width="3" opacity=".7" fill="none"/>
+          <use href="#orb" x="78" y="583" width="84" height="84"/>
+          <use href="#orb" x="301" y="609" width="58" height="58"/>
+          <use href="#orb" x="480" y="614" width="40" height="40"/>
+          <use href="#orb" x="606" y="616" width="28" height="28"/>
+          <use href="#orb" x="680" y="618" width="20" height="20"/>
+          <use href="#orb" x="1438" y="583" width="84" height="84"/>
+          <use href="#orb" x="1241" y="609" width="58" height="58"/>
+          <use href="#orb" x="1080" y="614" width="40" height="40"/>
+          <use href="#orb" x="966" y="616" width="28" height="28"/>
+          <use href="#orb" x="900" y="618" width="20" height="20"/>
+          <g fill="none" stroke="#FFC877" stroke-width="2.5">
+            <ellipse cx="760" cy="716" rx="90" ry="10" opacity=".35"/><ellipse cx="760" cy="716" rx="150" ry="17" opacity=".18"/><ellipse cx="860" cy="686" rx="70" ry="8" opacity=".3"/>
+          </g>
+          <use href="#lotus" x="700" y="660" width="120" height="75"/>
+          <use href="#lotus" x="815" y="640" width="90" height="56"/>
+          <g fill="#1B2148">
+            <rect x="618" y="784" width="52" height="17" rx="8"/><rect x="694" y="786" width="54" height="17" rx="8"/><rect x="772" y="785" width="54" height="17" rx="8"/><rect x="850" y="786" width="54" height="17" rx="8"/><rect x="928" y="784" width="52" height="17" rx="8"/>
+            <rect x="560" y="862" width="72" height="24" rx="11"/><rect x="664" y="866" width="76" height="24" rx="11"/><rect x="772" y="864" width="76" height="24" rx="11"/><rect x="880" y="866" width="76" height="24" rx="11"/><rect x="988" y="862" width="72" height="24" rx="11"/>
+          </g>
+          <g fill="#3B3C70">
+            <rect x="622" y="784" width="44" height="4" rx="2"/><rect x="698" y="786" width="46" height="4" rx="2"/><rect x="776" y="785" width="46" height="4" rx="2"/><rect x="854" y="786" width="46" height="4" rx="2"/><rect x="932" y="784" width="44" height="4" rx="2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="plane z-near">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <use href="#chorong" x="-20" y="450" width="440" height="748"/>
+          <circle cx="1500" cy="910" r="170" fill="url(#bokeh)"/>
+          <circle cx="1330" cy="970" r="90" fill="url(#bokeh)" opacity=".7"/>
+          <path d="M1260-30Q1500 150 1800 60" stroke="#2A1E1C" stroke-width="3" fill="none"/>
+          <use href="#chorong" x="1349" y="43" width="70" height="119"/>
+          <use href="#chorong" x="1480" y="82" width="70" height="119"/>
+          <use href="#chorong" x="1619" y="88" width="70" height="119"/>
+        </svg>
+      </div>
+    </div>
+    <div class="copy copy--cover">
+      <h1 class="cover-title" data-qa="cover-title">서울빛초롱축제</h1>
+      <p class="cover-head" data-qa="cover-headline">서울의 낭만: 빛의 교향곡</p>
+      <p class="cover-intro" data-qa="cover-intro">청계천 물길을 따라 등불이 켜지고, 서울의 과거와 현재, 미래가 네 개의 악장으로 흐릅니다. 빛으로 쓴 서울 이야기를 천천히 걸으며 만나 보세요.</p>
+      <p class="cover-date" data-qa="cover-date"><time datetime="2026-12-11">2026.12.11</time> ~ <time datetime="2027-01-31">2027.1.31</time> · 청계천</p>
+    </div>
+  </section>
+
+  <!-- 장면: 물 위의 등불. 근경 대형 등, 중경 잔물결, 원경 도시 불빛 -->
+  <section class="scene" id="scene-water" style="z-index:2" aria-label="물 위의 등불">
+    <div class="frame">
+      <div class="plane z-scene">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><path id="s2city" d="M-700 478V410H-560V380H-430V440H-300V420H-160V450H-40V436H80V452H200V440H330V456H450V444H580V458H700V446H820V455H940V438H1030V400H1110V330H1190V372H1270V300H1350V360H1450V410H1560V350H1660V420H1800V380H2300V478Z"/></defs>
+          <rect x="-700" y="-800" width="3000" height="1280" fill="url(#skyNight)"/>
+          <g fill="#F3E6C8" opacity=".5">
+            <circle cx="160" cy="70" r="1.6"/><circle cx="420" cy="40" r="1.3"/><circle cx="1180" cy="90" r="1.8"/><circle cx="1360" cy="50" r="1.5"/><circle cx="1500" cy="170" r="1.4"/><circle cx="980" cy="160" r="1.3"/>
+          </g>
+          <use href="#s2city" fill="#18214D"/>
+          <use href="#s2city" fill="url(#winA)" opacity=".7"/>
+          <g opacity=".75">
+            <circle cx="120" cy="468" r="5" fill="#FFCF7A"/><circle cx="260" cy="470" r="4" fill="#9CC3FF"/><circle cx="380" cy="466" r="6" fill="#FFCF7A"/><circle cx="520" cy="471" r="4" fill="#FF9DB5"/><circle cx="640" cy="467" r="5" fill="#FFCF7A"/><circle cx="780" cy="470" r="7" fill="#FFE2A6"/><circle cx="900" cy="466" r="4" fill="#9CC3FF"/><circle cx="1010" cy="469" r="6" fill="#FFCF7A"/><circle cx="1150" cy="467" r="5" fill="#FF9DB5"/><circle cx="1280" cy="470" r="8" fill="#FFCF7A"/><circle cx="1420" cy="468" r="5" fill="#9CC3FF"/><circle cx="1540" cy="470" r="6" fill="#FFE2A6"/>
+          </g>
+          <rect x="-700" y="474" width="3000" height="12" fill="#0D1433"/>
+          <rect x="-700" y="486" width="3000" height="1100" fill="url(#waterNight)"/>
+          <g opacity=".25">
+            <rect x="378" y="490" width="4" height="70" fill="#FFCF7A"/><rect x="778" y="490" width="5" height="90" fill="#FFE2A6"/><rect x="1008" y="490" width="4" height="60" fill="#FFCF7A"/><rect x="1278" y="490" width="6" height="96" fill="#FFCF7A"/><rect x="1538" y="490" width="4" height="70" fill="#FFE2A6"/><rect x="518" y="490" width="3" height="50" fill="#FF9DB5"/><rect x="258" y="490" width="3" height="54" fill="#9CC3FF"/>
+          </g>
+          <ellipse cx="1080" cy="660" rx="620" ry="170" fill="url(#halo)" opacity=".35"/>
+        </svg>
+      </div>
+      <div class="plane z-mid">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <use href="#orb" x="173" y="513" width="14" height="14"/><use href="#orb" x="321" y="518" width="18" height="18"/><use href="#orb" x="460" y="512" width="20" height="20"/><use href="#orb" x="590" y="520" width="16" height="16"/><use href="#orb" x="750" y="514" width="20" height="20"/><use href="#orb" x="1240" y="520" width="22" height="22"/><use href="#orb" x="1390" y="512" width="18" height="18"/><use href="#orb" x="1520" y="518" width="24" height="24"/>
+          <use href="#orb" x="270" y="610" width="60" height="60"/><use href="#orb" x="1295" y="575" width="50" height="50"/><use href="#orb" x="740" y="580" width="40" height="40"/>
+          <g fill="none" stroke="#FFC877" stroke-width="3">
+            <ellipse cx="1040" cy="694" rx="190" ry="26" opacity=".45"/><ellipse cx="1040" cy="700" rx="290" ry="40" opacity=".28"/><ellipse cx="1040" cy="706" rx="400" ry="56" opacity=".15"/>
+            <ellipse cx="560" cy="800" rx="140" ry="20" opacity=".4"/><ellipse cx="560" cy="806" rx="220" ry="32" opacity=".22"/><ellipse cx="560" cy="812" rx="320" ry="44" opacity=".12"/>
+          </g>
+          <ellipse cx="1040" cy="712" rx="170" ry="22" fill="#FFC877" opacity=".16"/>
+          <use href="#lotus" x="890" y="520" width="300" height="188"/>
+          <ellipse cx="560" cy="815" rx="120" ry="16" fill="#FFC877" opacity=".16"/>
+          <use href="#lotus" x="450" y="671" width="220" height="138"/>
+        </svg>
+      </div>
+      <div class="plane z-near">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <!-- 전환 단면: 물가로 내려가는 돌 난간 (프레임 위쪽 밖, 윗변 y=-320) -->
+          <rect x="-700" y="-320" width="3000" height="260" fill="url(#stoneBand)"/>
+          <rect x="-700" y="-320" width="3000" height="26" fill="#3A4176"/>
+          <g stroke="#141936" stroke-width="3" opacity=".7">
+            <path d="M-700-250H2300M-700-120H2300"/>
+          </g>
+          <rect x="-700" y="-204" width="3000" height="34" fill="url(#bulbs)"/>
+          <use href="#chorong" x="-60" y="470" width="380" height="646"/>
+          <circle cx="160" cy="990" r="200" fill="url(#bokeh)" opacity=".8"/>
+          <use href="#lotus" x="1060" y="560" width="760" height="475"/>
+        </svg>
+      </div>
+    </div>
+    <div class="copy copy--s2">
+      <h2 data-qa="water-headline">물 위의 등불이 먼저 반겨 줍니다</h2>
+      <p data-qa="water-body">손을 뻗으면 닿을 듯한 거리에서 커다란 등이 물 위를 지나갑니다. 잔물결에 번지는 불빛을 따라가다 보면 걸음이 저절로 느려집니다.</p>
+    </div>
+  </section>
+
+  <!-- 장면: 다리 아래. 교각 사이로 보이는 도시 불빛 -->
+  <section class="scene" id="scene-bridge" style="z-index:3" aria-label="다리 아래">
+    <div class="frame">
+      <div class="plane z-scene">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><path id="s3city" d="M-700 640V520H200V470H300V420H380V380H470V430H560V360H650V400H720V345H800V390H880V350H960V410H1040V370H1130V420H1210V380H1300V450H1400V500H2300V640Z"/></defs>
+          <rect x="-700" y="-800" width="3000" height="1450" fill="url(#skyNight)"/>
+          <use href="#s3city" fill="#1B2552"/>
+          <use href="#s3city" fill="url(#winA)" opacity=".9"/>
+          <g opacity=".35">
+            <rect x="566" y="360" width="10" height="240" fill="#9EC2FF"/><rect x="726" y="345" width="8" height="255" fill="#FFD58A"/><rect x="1046" y="370" width="8" height="230" fill="#FF9DB5"/><rect x="886" y="350" width="6" height="250" fill="#9EC2FF"/>
+          </g>
+          <rect x="-700" y="604" width="3000" height="36" fill="#121A42"/>
+          <g>
+            <rect x="200" y="614" width="1200" height="3" fill="#FFCF7A" opacity=".7"/><rect x="260" y="624" width="1100" height="3" fill="#FF7F6A" opacity=".55"/><rect x="320" y="632" width="980" height="2" fill="#FFE2A6" opacity=".5"/>
+          </g>
+          <rect x="-700" y="640" width="3000" height="1000" fill="url(#waterNight)"/>
+          <g opacity=".1">
+            <rect x="566" y="644" width="10" height="160" fill="#9EC2FF"/><rect x="726" y="644" width="8" height="190" fill="#FFD58A"/><rect x="886" y="644" width="6" height="150" fill="#9EC2FF"/><rect x="1046" y="644" width="8" height="170" fill="#FF9DB5"/><rect x="420" y="644" width="6" height="120" fill="#FFD58A"/><rect x="1200" y="644" width="6" height="130" fill="#FFD58A"/>
+          </g>
+          <ellipse cx="800" cy="720" rx="520" ry="120" fill="url(#halo)" opacity=".3"/>
+        </svg>
+      </div>
+      <div class="plane z-mid">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path fill="url(#archStone)" fill-rule="evenodd" d="M-700-700H2300V1600H-700ZM330 1600V460Q330 330 800 318Q1270 330 1270 460V1600Z"/>
+          <path d="M330 900V460Q330 330 800 318Q1270 330 1270 460V900" fill="none" stroke="#4B4A86" stroke-width="4" opacity=".6"/>
+          <g stroke="#0B1028" stroke-width="2" opacity=".45">
+            <path d="M-700 120H2300M-700 200H330M1270 200H2300M-700 520H330M1270 520H2300M-700 640H330M1270 640H2300"/>
+          </g>
+          <use href="#orb" x="430" y="668" width="40" height="40"/><use href="#orb" x="582" y="676" width="36" height="36"/><use href="#orb" x="740" y="664" width="50" height="50"/><use href="#orb" x="905" y="674" width="38" height="38"/><use href="#orb" x="1060" y="668" width="44" height="44"/><use href="#orb" x="1170" y="678" width="32" height="32"/>
+          <g fill="none" stroke="#FFC877" stroke-width="2.5" opacity=".3">
+            <ellipse cx="765" cy="700" rx="90" ry="10"/><ellipse cx="1082" cy="700" rx="70" ry="8"/><ellipse cx="450" cy="698" rx="60" ry="7"/>
+          </g>
+          <g fill="#171C42">
+            <rect x="420" y="800" width="80" height="22" rx="10"/><rect x="540" y="806" width="84" height="22" rx="10"/><rect x="664" y="802" width="84" height="22" rx="10"/><rect x="788" y="806" width="84" height="22" rx="10"/><rect x="912" y="802" width="84" height="22" rx="10"/><rect x="1036" y="806" width="84" height="22" rx="10"/><rect x="1160" y="800" width="80" height="22" rx="10"/>
+          </g>
+          <g fill="#3A3B70">
+            <rect x="426" y="800" width="68" height="4" rx="2"/><rect x="546" y="806" width="72" height="4" rx="2"/><rect x="670" y="802" width="72" height="4" rx="2"/><rect x="794" y="806" width="72" height="4" rx="2"/><rect x="918" y="802" width="72" height="4" rx="2"/><rect x="1042" y="806" width="72" height="4" rx="2"/><rect x="1166" y="800" width="68" height="4" rx="2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="plane z-near">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M-700-700H2300V360Q1600 312 800 292Q0 312-700 360Z" fill="url(#deck)"/>
+          <path d="M-700 360Q0 312 800 292Q1600 312 2300 360" fill="none" stroke="#2E2D5E" stroke-width="3"/>
+          <g stroke="#10163A" stroke-width="5" opacity=".8">
+            <path d="M-700 120H2300M-700 40H2300"/>
+          </g>
+          <!-- 전환 단면 겸 왼쪽 교각 (왼쪽 변 x=-480) -->
+          <rect x="-480" y="180" width="710" height="1420" fill="url(#pillarL)"/>
+          <rect x="1370" y="180" width="930" height="1420" fill="url(#pillarR)"/>
+          <g stroke="#0B1028" stroke-width="2" opacity=".5">
+            <path d="M-480 330H230M-480 470H230M-480 610H230M-480 750H230M-480 890H230M1370 330H2300M1370 470H2300M1370 610H2300M1370 750H2300M1370 890H2300"/>
+          </g>
+          <use href="#chorong" x="355" y="296" width="90" height="153"/>
+          <use href="#chorong" x="1155" y="296" width="90" height="153"/>
+          <circle cx="1240" cy="960" r="150" fill="url(#bokeh)" opacity=".7"/>
+          <circle cx="380" cy="1000" r="120" fill="url(#bokeh)" opacity=".55"/>
+        </svg>
+      </div>
+    </div>
+    <div class="copy copy--s3">
+      <h2 data-qa="bridge-headline">다리 아래서 만나는 도시의 불빛</h2>
+      <p data-qa="bridge-body">돌기둥 사이로 빌딩 창문과 거리의 불빛이 물길 위 등불과 한 장면에 겹쳐 보입니다. 다리 밑에 잠시 멈춰 서면 지금의 서울이 한눈에 들어옵니다.</p>
+    </div>
+  </section>
+
+  <!-- 장면: 겨울밤 산책. 가로등 아래 물가를 걷는 사람들 -->
+  <section class="scene" id="scene-walk" style="z-index:4" aria-label="겨울밤 산책">
+    <div class="frame">
+      <div class="plane z-scene">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><path id="s4city" d="M-700 472V360H-560V330H-420V380H-300V340H-160V370H-40V330H80V390H200V350H330V400H440V360H560V410H680V430H800V440H920V432H1040V446H1160V436H1280V448H1400V438H1520V450H1640V436H2300V472Z"/></defs>
+          <rect x="-700" y="-800" width="3000" height="1275" fill="url(#skyWinter)"/>
+          <circle cx="420" cy="170" r="70" fill="url(#lampHalo)" opacity=".5"/>
+          <circle cx="420" cy="170" r="30" fill="#F1E6CC" opacity=".9"/>
+          <g fill="#F3E6C8" opacity=".45"><circle cx="760" cy="80" r="1.5"/><circle cx="600" cy="230" r="1.3"/><circle cx="1500" cy="300" r="1.4"/></g>
+          <use href="#s4city" fill="#1A2350"/>
+          <use href="#s4city" fill="url(#winA)" opacity=".6"/>
+          <rect x="-700" y="470" width="3000" height="90" fill="#1A2046"/>
+          <rect x="-700" y="470" width="3000" height="5" fill="#2C3366"/>
+          <path d="M-700 482Q-400 500-100 482T500 482T1100 482T1700 482T2300 482" stroke="#2A1E1C" stroke-width="2" fill="none" opacity=".7"/>
+          <rect x="-700" y="476" width="3000" height="34" fill="url(#bulbs)"/>
+          <rect x="-700" y="560" width="3000" height="80" fill="#0F1838"/>
+          <g fill="#FFD58A" opacity=".18"><rect x="-700" y="566" width="3000" height="3"/><rect x="-700" y="584" width="3000" height="2"/></g>
+          <rect x="-700" y="640" width="3000" height="1000" fill="#121937"/>
+        </svg>
+      </div>
+      <div class="plane z-mid">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M-700 640H2300V1600H-700Z" fill="url(#walk)"/>
+          <rect x="-700" y="626" width="3000" height="6" fill="#0C1230"/>
+          <g fill="#0C1230"><rect x="-20" y="626" width="6" height="32"/><rect x="140" y="626" width="6" height="32"/><rect x="300" y="626" width="6" height="32"/><rect x="460" y="626" width="6" height="32"/><rect x="620" y="626" width="6" height="32"/><rect x="780" y="626" width="6" height="32"/><rect x="940" y="626" width="6" height="32"/><rect x="1100" y="626" width="6" height="32"/><rect x="1260" y="626" width="6" height="32"/><rect x="1420" y="626" width="6" height="32"/><rect x="1580" y="626" width="6" height="32"/></g>
+          <ellipse cx="220" cy="760" rx="230" ry="44" fill="url(#pool)"/><ellipse cx="640" cy="760" rx="230" ry="44" fill="url(#pool)"/><ellipse cx="1060" cy="760" rx="230" ry="44" fill="url(#pool)"/><ellipse cx="1480" cy="760" rx="230" ry="44" fill="url(#pool)"/>
+          <g fill="#0B1029">
+            <rect x="216" y="500" width="8" height="244"/><rect x="636" y="500" width="8" height="244"/><rect x="1056" y="500" width="8" height="244"/><rect x="1476" y="500" width="8" height="244"/>
+          </g>
+          <circle cx="220" cy="492" r="70" fill="url(#lampHalo)"/><circle cx="640" cy="492" r="70" fill="url(#lampHalo)"/><circle cx="1060" cy="492" r="70" fill="url(#lampHalo)"/><circle cx="1480" cy="492" r="70" fill="url(#lampHalo)"/>
+          <g fill="#FFE1A0"><path d="M204 480h32l-6 24h-20z"/><path d="M624 480h32l-6 24h-20z"/><path d="M1044 480h32l-6 24h-20z"/><path d="M1464 480h32l-6 24h-20z"/></g>
+          <g fill="#070B1E" opacity=".5"><ellipse cx="535" cy="740" rx="48" ry="7"/><ellipse cx="900" cy="740" rx="44" ry="7"/><ellipse cx="1250" cy="740" rx="30" ry="6"/><ellipse cx="330" cy="740" rx="26" ry="6"/></g>
+          <g fill="#0A0F2A">
+            <use href="#walkA" x="490" y="590" width="59" height="150"/>
+            <use href="#walkB" x="524" y="594" width="57" height="146"/>
+            <use href="#walkA" x="866" y="592" width="58" height="148"/>
+            <use href="#walkA" x="904" y="646" width="37" height="94"/>
+            <use href="#walkB" transform="translate(2500 0) scale(-1 1)" x="1221" y="592" width="58" height="148"/>
+            <use href="#walkA" transform="translate(660 0) scale(-1 1)" x="301" y="596" width="57" height="144"/>
+          </g>
+        </svg>
+      </div>
+      <div class="plane z-near">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <!-- 전환 단면: 다리의 마지막 교각 (왼쪽 변 x=-480, 쉬는 동안 화면 밖) -->
+          <rect x="-480" y="-800" width="440" height="2500" fill="url(#pillarL)"/>
+          <g stroke="#0B1028" stroke-width="2" opacity=".5"><path d="M-480 60H-40M-480 200H-40M-480 340H-40M-480 480H-40M-480 620H-40M-480 760H-40M-480 900H-40"/></g>
+          <g stroke="#080D22" fill="none" stroke-linecap="round">
+            <path d="M-300 40Q200 20 640 150" stroke-width="26"/>
+            <path d="M120 40Q260-40 420-60" stroke-width="12"/>
+            <path d="M300 62Q380 120 520 230" stroke-width="9"/>
+            <path d="M460 105Q560 80 700 60" stroke-width="7"/>
+            <path d="M520 128Q600 190 640 262" stroke-width="5"/>
+            <path d="M380 140Q360 190 330 220" stroke-width="4"/>
+            <path d="M600 140Q660 130 700 150" stroke-width="3"/>
+          </g>
+          <path d="M-200 22Q200 2 600 126" stroke="#DCE3F2" stroke-width="5" fill="none" opacity=".45" stroke-linecap="round"/>
+          <g fill="#E9EEF8" opacity=".55">
+            <circle cx="180" cy="320" r="4"/><circle cx="420" cy="420" r="3"/><circle cx="760" cy="260" r="3.5"/><circle cx="960" cy="90" r="2.5"/><circle cx="1180" cy="120" r="2"/><circle cx="1350" cy="60" r="3"/><circle cx="1500" cy="200" r="4"/><circle cx="820" cy="560" r="5"/><circle cx="260" cy="600" r="4.5"/><circle cx="1260" cy="520" r="3.5"/><circle cx="1560" cy="460" r="5"/><circle cx="560" cy="360" r="2.5"/><circle cx="90" cy="520" r="3"/><circle cx="700" cy="760" r="5.5"/><circle cx="1400" cy="760" r="6"/><circle cx="1000" cy="660" r="4"/><circle cx="40" cy="160" r="3"/><circle cx="1580" cy="40" r="2.5"/>
+          </g>
+          <rect x="1420" y="720" width="160" height="900" rx="10" fill="#141938"/>
+          <ellipse cx="1500" cy="722" rx="92" ry="20" fill="#DCE3F2" opacity=".55"/>
+          <use href="#orb" x="1440" y="600" width="120" height="120"/>
+        </svg>
+      </div>
+    </div>
+    <div class="copy copy--s4">
+      <h2 data-qa="walk-headline">가로등 아래, 함께 걷는 겨울 산책</h2>
+      <p data-qa="walk-body">따뜻한 가로등이 이어진 물가 산책로를 연인, 가족, 친구와 나란히 걸어 보세요. 손이 시릴 땐 등불 앞에 멈춰 사진 한 장 남기기 좋습니다.</p>
+    </div>
+  </section>
+
+  <!-- 장면: 피날레. 빛이 모이는 밤하늘과 청계천 전경 -->
+  <section class="scene" id="scene-finale" style="z-index:5" aria-label="피날레">
+    <div class="frame">
+      <div class="plane z-scene">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="-700" y="-800" width="3000" height="1420" fill="url(#skyFinale)"/>
+          <g fill="#F3E6C8" opacity=".55">
+            <circle cx="220" cy="80" r="1.4"/><circle cx="420" cy="120" r="1.2"/><circle cx="640" cy="60" r="1.6"/><circle cx="980" cy="70" r="1.8"/><circle cx="1060" cy="140" r="1.3"/><circle cx="1320" cy="90" r="2"/><circle cx="1420" cy="180" r="1.5"/><circle cx="1500" cy="60" r="1.7"/><circle cx="1560" cy="240" r="1.4"/><circle cx="900" cy="200" r="1.3"/><circle cx="1260" cy="40" r="1.5"/><circle cx="1380" cy="330" r="1.6"/><circle cx="1480" cy="380" r="1.3"/><circle cx="860" cy="330" r="1.2"/>
+          </g>
+          <circle cx="1170" cy="240" r="420" fill="url(#glowGather)"/>
+          <path d="M780 600Q900 520 1000 545Q1120 450 1230 500Q1330 420 1420 470Q1520 430 1640 500Q1800 470 2300 540V620H780Z" fill="#18204A" opacity=".92"/>
+          <path d="M-700 600Q-200 560 300 590Q600 575 820 600V620H-700Z" fill="#141B42"/>
+          <rect x="-700" y="596" width="3000" height="1000" fill="url(#cityNight)"/>
+          <rect x="-700" y="600" width="3000" height="1000" fill="url(#cityDots)" opacity=".9"/>
+        </svg>
+      </div>
+      <div class="plane z-mid">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M-700 1600V720H-500V700H-300V740H-100V690H100V730H300V700H480V760H560V1600Z" fill="#0B1130"/>
+          <path d="M-700 1600V720H-500V700H-300V740H-100V690H100V730H300V700H480V760H560V1600Z" fill="url(#winA)" opacity=".5"/>
+          <path d="M1150 1600V760H1300V720H1480V750H1640V700H1800V740H2300V1600Z" fill="#0B1130"/>
+          <path d="M1150 1600V760H1300V720H1480V750H1640V700H1800V740H2300V1600Z" fill="url(#winA)" opacity=".5"/>
+          <path d="M520 1600C640 1100 760 900 900 800C1040 700 1150 640 1250 600L1290 600C1210 650 1120 720 1010 820C900 920 860 1100 940 1600Z" fill="url(#ribbon)" opacity=".85"/>
+          <path d="M520 1600C640 1100 760 900 900 800C1040 700 1150 640 1250 600M1290 600C1210 650 1120 720 1010 820C900 920 860 1100 940 1600" fill="none" stroke="#2A2F62" stroke-width="5"/>
+          <g fill="#FFF0C8">
+            <circle cx="1262" cy="604" r="2.5"/><circle cx="1200" cy="640" r="3"/><circle cx="1130" cy="684" r="3.5"/><circle cx="1060" cy="736" r="4"/><circle cx="990" cy="790" r="4.5"/><circle cx="920" cy="850" r="5"/><circle cx="860" cy="920" r="6"/><circle cx="800" cy="1000" r="7"/>
+          </g>
+          <use href="#orb" x="1165" y="545" width="30" height="30"/><use href="#orb" x="1137" y="487" width="26" height="26"/><use href="#orb" x="1179" y="429" width="22" height="22"/><use href="#orb" x="1125" y="375" width="30" height="30"/><use href="#orb" x="1188" y="318" width="24" height="24"/><use href="#orb" x="1150" y="280" width="20" height="20"/><use href="#orb" x="1086" y="440" width="18" height="18"/><use href="#orb" x="1232" y="380" width="16" height="16"/><use href="#orb" x="1040" y="520" width="20" height="20"/>
+        </svg>
+      </div>
+      <div class="plane z-near">
+        <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <!-- 전환 단면: 다리 난간 (프레임 아래쪽 밖, 아랫변 y=1240) -->
+          <rect x="-700" y="940" width="3000" height="300" fill="url(#stoneBand)"/>
+          <rect x="-700" y="940" width="3000" height="22" fill="#3A4176"/>
+          <g stroke="#141936" stroke-width="3" opacity=".7"><path d="M-700 1020H2300M-700 1160H2300"/></g>
+          <rect x="-700" y="1088" width="3000" height="34" fill="url(#bulbs)"/>
+          <path d="M1100-20Q1450 260 1800 110" stroke="#2A1E1C" stroke-width="3" fill="none"/>
+          <use href="#chorong" x="1270" y="109" width="80" height="136"/>
+          <use href="#chorong" x="1410" y="152" width="80" height="136"/>
+          <use href="#chorong" x="1550" y="161" width="80" height="136"/>
+          <use href="#chorong" x="1676" y="140" width="80" height="136"/>
+          <use href="#chorong" x="-60" y="520" width="360" height="612"/>
+          <circle cx="1480" cy="920" r="170" fill="url(#bokeh)" opacity=".75"/>
+        </svg>
+      </div>
+    </div>
+    <div class="copy copy--s5">
+      <h2 data-qa="finale-headline">모든 빛이 모이는 청계천의 밤</h2>
+      <p data-qa="finale-body">물길을 따라 이어진 등불이 밤하늘로 번지며 서울의 겨울을 하나의 풍경으로 완성합니다. 1월 31일까지 이어지는 빛의 교향곡을 직접 걸으며 만나 보세요.</p>
+      <div class="actions">
+        <button class="btn btn--solid" type="button" data-open="dlg-visit" data-qa="finale-cta-visit">관람 정보 보기</button>
+        <button class="btn btn--line" type="button" data-open="dlg-about" data-qa="finale-cta-about">축제 소개</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<header id="chrome" aria-label="사이트 메뉴">
+  <button class="wordmark" type="button" data-top data-qa="wordmark">서울빛초롱축제</button>
+  <div class="chrome-actions">
+    <button class="btn btn--line" type="button" data-open="dlg-about" data-qa="nav-about">축제 소개</button>
+    <button class="btn btn--solid" type="button" data-open="dlg-visit" data-qa="nav-visit">관람 정보</button>
   </div>
 </header>
-<main>
-  <div class="box">
-    <p>Opus판은 아직 완성되지 않았습니다. 완성되면 이 자리에 Opus판 페이지가 들어갑니다.</p>
-    <p>같은 주제와 같은 5개 장면으로 만드는 세 번째 버전이며, effort는 고정하지 않고 작업에 맞게 정하는 규칙이 적용됩니다. 실제 사용한 effort와 토큰 사용량은 완성 뒤에 비교표에 기재합니다.</p>
-    <p><a class="btn" href="../">비교 허브로 돌아가기</a></p>
+
+<div id="spacer" aria-hidden="true"></div>
+<div id="stage-loader" aria-hidden="true"></div>
+
+<dialog id="dlg-visit" aria-labelledby="dlg-visit-title">
+  <div class="dlg">
+    <h2 id="dlg-visit-title">관람 정보</h2>
+    <dl>
+      <dt>기간</dt><dd>2026.12.11 ~ 2027.1.31</dd>
+      <dt>장소</dt><dd>청계천 일대</dd>
+      <dt>주제</dt><dd>서울의 낭만: 빛의 교향곡</dd>
+      <dt>구성</dt><dd>서울의 과거, 현재, 미래를 담은 네 개의 악장</dd>
+      <dt>운영 시간</dt><dd>공식 안내에서 확인해 주세요.</dd>
+    </dl>
+    <p class="note" style="margin-top:16px">세부 전시 구간과 운영 시간은 이 페이지에서 확인하지 못했습니다. 방문 전 서울빛초롱축제 공식 안내를 꼭 확인해 주세요.</p>
+    <form method="dialog"><button class="btn btn--solid" type="submit">닫기</button></form>
   </div>
-</main>
+</dialog>
+
+<dialog id="dlg-about" aria-labelledby="dlg-about-title">
+  <div class="dlg">
+    <h2 id="dlg-about-title">축제 소개</h2>
+    <p>서울빛초롱축제는 겨울마다 청계천을 등불로 밝히는 서울의 빛 축제입니다. 올해는 서울의 낭만: 빛의 교향곡을 주제로, 서울의 과거와 현재, 미래를 네 개의 악장으로 풀어냅니다.</p>
+    <h3>이 페이지의 그림에 대하여</h3>
+    <p class="note">이 페이지의 모든 장면(배경, 중경, 근경)은 손으로 그린 SVG 일러스트입니다. Nano Banana 3 같은 이미지 생성 모델로 만든 이미지가 아니며, 실제 축제 현장 사진도 아닙니다. 실제 전시 작품의 모습과는 다를 수 있습니다.</p>
+    <form method="dialog"><button class="btn btn--solid" type="submit">닫기</button></form>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  'use strict';
+  var q = new URLSearchParams(location.search);
+  var SHOT = q.get('screenshot') === '1';
+  var QP = q.has('p') ? Math.min(1, Math.max(0, parseFloat(q.get('p')) || 0)) : null;
+  var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var mqCoarse = window.matchMedia('(pointer: coarse)');
+  var forceReduce = q.get('reducedMotion') === '1';
+  var reduced = forceReduce || mqReduce.matches;
+  var root = document.documentElement;
+  root.classList.toggle('is-reduced', reduced);
+  if (SHOT) root.classList.add('is-shot');
+
+  var OVER = 1.08;
+  var stage = document.getElementById('stage');
+  var chrome = document.getElementById('chrome');
+  var loader = document.getElementById('stage-loader');
+  var scenes = Array.prototype.map.call(document.querySelectorAll('.scene'), function(el){
+    return { el: el, planes: [el.querySelector('.z-scene'), el.querySelector('.z-mid'), el.querySelector('.z-near')], copy: el.querySelector('.copy'), active: null, copyOn: null };
+  });
+  var N = scenes.length;
+
+  /* 전환 구간: 단면 소품이 들어오는 장면의 z-near 안에 있고, edge는 그 단면의 바깥 변(viewBox 좌표) */
+  var TRANS = [
+    { a: .15, b: .22, type: 'up',   edge: -320 },
+    { a: .36, b: .43, type: 'left', edge: -480 },
+    { a: .57, b: .64, type: 'left', edge: -480 },
+    { a: .78, b: .85, type: 'down', edge: 1240 }
+  ];
+  var DRIFT = [[0, -.010], [-.006, -.006], [-.012, 0], [-.012, 0], [0, .007]];
+  var SPEED = [1, 2.2, 4];       /* z-scene, z-mid, z-near 스크롤 속도 */
+  var KTR = [.55, .75, 1];       /* 전환 중 평면별 이동 비율 */
+  var PTR = [.004, -.007, -.016]; /* 포인터 시차: 근경은 반대 방향 */
+
+  function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+  function ease(t){ t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function range(a, b, v){ return ease((v - a) / (b - a)); }
+  function visStart(i){ return i === 0 ? 0 : TRANS[i - 1].a; }
+  function visEnd(i){ return i === N - 1 ? 1 : TRANS[i].b; }
+
+  var G = {};
+  function measure(){
+    var vw = stage.clientWidth, vh = stage.clientHeight;
+    var fw = Math.max(vw, vh * 16 / 9) * OVER, fh = fw * 9 / 16;
+    G = { vw: vw, vh: vh, fw: fw, fh: fh, fl: (vw - fw) / 2, ft: (vh - fh) / 2, s: fw / 1600 };
+    stage.style.setProperty('--fw', fw.toFixed(2) + 'px');
+    stage.style.setProperty('--fh', fh.toFixed(2) + 'px');
+    stage.style.setProperty('--fl', G.fl.toFixed(2) + 'px');
+    stage.style.setProperty('--ft', G.ft.toFixed(2) + 'px');
+  }
+
+  var ptr = { x: 0, y: 0 }, ptrT = { x: 0, y: 0 }, ptrRaf = 0;
+  var lockedP = (SHOT && QP !== null) ? QP : null;
+  var chromeOn = null;
+
+  function scrollP(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    return max > 0 ? clamp(window.scrollY / max, 0, 1) : 0;
+  }
+  function currentP(){ return lockedP !== null ? lockedP : scrollP(); }
+
+  function copyState(i, p){
+    var vh = G.vh;
+    if (i === 0) return { o: 1 - range(.045, .13, p), y: -clamp(p / .15, 0, 1) * .07 * vh };
+    var inEnd = TRANS[i - 1].b;
+    var fi = range(inEnd + .004, inEnd + .034, p);
+    var fo = i === N - 1 ? 1 : 1 - range(TRANS[i].a - .036, TRANS[i].a - .006, p);
+    return { o: Math.min(fi, fo), y: (1 - fi) * .035 * vh - (1 - fo) * .035 * vh };
+  }
+
+  /* 모든 상태는 p(0..1)의 순수 함수: 되감으면 같은 상태로 돌아갑니다 */
+  function render(p){
+    var g = G, i, k, j;
+    var off = [], clip = [], fade = [], on = [];
+    for (i = 0; i < N; i++){ off.push([[0, 0], [0, 0], [0, 0]]); clip.push(''); fade.push(''); }
+    for (i = 0; i < N; i++){
+      on[i] = p >= visStart(i) && (i === N - 1 || p < visEnd(i));
+      if (!on[i] || reduced) continue;
+      var u = clamp((p - visStart(i)) / (visEnd(i) - visStart(i)), 0, 1);
+      for (k = 0; k < 3; k++){
+        off[i][k][0] = DRIFT[i][0] * g.fh * u * SPEED[k] + PTR[k] * g.fw * ptr.x;
+        off[i][k][1] = DRIFT[i][1] * g.fh * u * SPEED[k] + PTR[k] * g.fh * ptr.y;
+      }
+    }
+    for (j = 0; j < TRANS.length; j++){
+      var t = TRANS[j];
+      if (p < t.a || p >= t.b) continue;
+      var e = ease((p - t.a) / (t.b - t.a)), A = j, B = j + 1, O, edge;
+      if (reduced){ fade[B] = e.toFixed(4); continue; }
+      if (t.type === 'up'){
+        O = g.vh - g.ft - t.edge * g.s;
+        for (k = 0; k < 3; k++){ off[B][k][1] += O * (1 - e) * KTR[k]; off[A][k][1] -= O * e * KTR[k]; }
+        edge = g.ft + t.edge * g.s + off[B][2][1];
+        clip[B] = 'inset(' + Math.max(0, edge + 1).toFixed(1) + 'px 0px 0px 0px)';
+      } else if (t.type === 'left'){
+        O = g.vw - g.fl - t.edge * g.s;
+        for (k = 0; k < 3; k++){ off[B][k][0] += O * (1 - e) * KTR[k]; off[A][k][0] -= O * e * KTR[k]; }
+        edge = g.fl + t.edge * g.s + off[B][2][0];
+        clip[B] = 'inset(0px 0px 0px ' + Math.max(0, edge + 1).toFixed(1) + 'px)';
+      } else {
+        O = g.ft + t.edge * g.s;
+        for (k = 0; k < 3; k++){ off[B][k][1] -= O * (1 - e) * KTR[k]; off[A][k][1] += O * e * KTR[k]; }
+        edge = g.ft + t.edge * g.s + off[B][2][1];
+        clip[B] = 'inset(0px 0px ' + Math.max(0, g.vh - edge + 1).toFixed(1) + 'px 0px)';
+      }
+    }
+    for (i = 0; i < N; i++){
+      var sc = scenes[i];
+      if (sc.active !== on[i]){
+        sc.active = on[i];
+        sc.el.classList.toggle('is-active', on[i]);
+        for (k = 0; k < 3; k++) sc.planes[k].style.willChange = on[i] ? 'transform' : 'auto';
+      }
+      if (!on[i]) continue;
+      for (k = 0; k < 3; k++){
+        sc.planes[k].style.transform = 'translate3d(' + off[i][k][0].toFixed(2) + 'px,' + off[i][k][1].toFixed(2) + 'px,0)';
+      }
+      sc.el.style.clipPath = clip[i] || 'none';
+      sc.el.style.opacity = fade[i];
+      var c = copyState(i, p);
+      sc.copy.style.opacity = c.o.toFixed(3);
+      sc.copy.style.transform = reduced ? 'none' : 'translate3d(0,' + c.y.toFixed(2) + 'px,0)';
+      var cv = c.o > .01;
+      if (sc.copyOn !== cv){ sc.copyOn = cv; sc.copy.style.visibility = cv ? 'visible' : 'hidden'; }
+    }
+    var h = range(.004, .028, p);
+    chrome.style.opacity = h.toFixed(3);
+    var hv = h > .01;
+    if (chromeOn !== hv){
+      chromeOn = hv;
+      chrome.style.visibility = hv ? 'visible' : 'hidden';
+      if ('inert' in chrome) chrome.inert = !hv;
+      chrome.setAttribute('aria-hidden', hv ? 'false' : 'true');
+    }
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (lockedP !== null || ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){ ticking = false; render(currentP()); });
+  }, { passive: true });
+  window.addEventListener('resize', function(){ measure(); render(currentP()); });
+
+  function pointerAllowed(){ return !reduced && !SHOT && !mqCoarse.matches; }
+  function ptrLoop(){
+    ptr.x += (ptrT.x - ptr.x) * .09;
+    ptr.y += (ptrT.y - ptr.y) * .09;
+    var done = Math.abs(ptrT.x - ptr.x) < .0005 && Math.abs(ptrT.y - ptr.y) < .0005;
+    if (done){ ptr.x = ptrT.x; ptr.y = ptrT.y; }
+    render(currentP());
+    ptrRaf = done ? 0 : requestAnimationFrame(ptrLoop);
+  }
+  function kickPtr(){ if (!ptrRaf) ptrRaf = requestAnimationFrame(ptrLoop); }
+  window.addEventListener('pointermove', function(ev){
+    if (ev.pointerType && ev.pointerType !== 'mouse' && ev.pointerType !== 'pen') return;
+    if (!pointerAllowed()) return;
+    ptrT.x = clamp(ev.clientX / G.vw * 2 - 1, -1, 1);
+    ptrT.y = clamp(ev.clientY / G.vh * 2 - 1, -1, 1);
+    kickPtr();
+  }, { passive: true });
+  document.addEventListener('mouseleave', function(){ ptrT.x = 0; ptrT.y = 0; kickPtr(); });
+  function onMotionPref(){
+    reduced = forceReduce || mqReduce.matches;
+    root.classList.toggle('is-reduced', reduced);
+    if (!pointerAllowed()){ ptr.x = ptr.y = ptrT.x = ptrT.y = 0; }
+    render(currentP());
+  }
+  if (mqReduce.addEventListener){ mqReduce.addEventListener('change', onMotionPref); mqCoarse.addEventListener('change', onMotionPref); }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function(btn){
+    btn.addEventListener('click', function(){
+      var d = document.getElementById(btn.getAttribute('data-open'));
+      if (!d) return;
+      if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('dialog'), function(d){
+    d.addEventListener('click', function(ev){ if (ev.target === d) d.close(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-top]'), function(btn){
+    btn.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
+  });
+
+  /* QA: 보이는 텍스트 상자 수집 */
+  function isShown(el){
+    for (var n = el; n && n !== document.body; n = n.parentElement){
+      var cs = getComputedStyle(n);
+      if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < .05) return false;
+    }
+    return true;
+  }
+  function toHex(c){
+    var m = c.match(/\d+(\.\d+)?/g);
+    if (!m) return c;
+    return '#' + [0, 1, 2].map(function(x){ return ('0' + Math.round(+m[x]).toString(16)).slice(-2); }).join('').toUpperCase();
+  }
+  function collectBoxes(){
+    var out = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.scene.is-active .copy [data-qa], #chrome [data-qa]'), function(el){
+      if (!isShown(el)) return;
+      var r = el.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) return;
+      var cs = getComputedStyle(el);
+      out.push({ label: el.getAttribute('data-qa'), color: toHex(cs.color), fontSize: parseFloat(cs.fontSize), fontWeight: parseInt(cs.fontWeight, 10) || 400,
+        x0: Math.round(r.left), y0: Math.round(r.top), x1: Math.round(r.right), y1: Math.round(r.bottom) });
+    });
+    window.__QA_TEXT_BOXES__ = out;
+    return out;
+  }
+  window.__QA__ = {
+    setP: function(p){ lockedP = clamp(+p || 0, 0, 1); render(lockedP); return collectBoxes(); },
+    unlock: function(){ lockedP = null; render(currentP()); },
+    boxes: collectBoxes,
+    geometry: function(){ return G; }
+  };
+
+  measure();
+  if (QP !== null && lockedP === null){
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    window.scrollTo(0, Math.round(QP * max));
+  }
+  render(currentP());
+  if (SHOT){
+    loader.style.display = 'none';
+  } else {
+    requestAnimationFrame(function(){
+      loader.classList.add('is-done');
+      setTimeout(function(){ loader.style.display = 'none'; }, reduced ? 0 : 500);
+    });
+  }
+  var readyDone = false;
+  function markReady(){
+    if (readyDone) return;
+    readyDone = true;
+    render(currentP());
+    collectBoxes();
+    if (SHOT) document.body.id = 'screenshot-ready';
+  }
+  var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  fontsReady.then(function(){
+    requestAnimationFrame(function(){ requestAnimationFrame(markReady); });
+    setTimeout(markReady, 1500); /* rAF가 멈춘 헤드리스 환경 대비 */
+  });
+})();
+</script>
 </body>
 </html>

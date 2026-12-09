@@ -62,9 +62,8 @@
     <section class="card">
       <h2>Opus판</h2>
       <p class="who">PC Claude Code · claude-opus-5-5</p>
-      <span class="status">준비 중</span>
-      <p>지금 PC에서 만들고 있는 중입니다. 완성되면 이 자리에 Opus판 페이지가 들어갑니다.</p>
-      <a class="btn" href="./claude/">Opus판 상태 보기</a>
+      <p>손으로 그린 인라인 SVG 15개 평면을 담은 단일 HTML 파일입니다. 외부 참조가 없습니다. 나노 바나나 3는 쓰지 않았습니다. 표지 날짜가 1440x900과 1366x768에서 모두 보입니다.</p>
+      <a class="btn" href="./claude/">Opus판 전체 화면으로 보기</a>
     </section>
   </div>
 
@@ -79,31 +78,49 @@
           <td>이미지 방식</td>
           <td>수채화풍 래스터 (이미지 생성 도구로 그린 뒤 마젠타 배경 제거)</td>
           <td>인라인 SVG 손그림 일러스트 15개 평면</td>
-          <td>준비 중</td>
+          <td>인라인 SVG 15개 평면 (플랫 일러스트)</td>
         </tr>
         <tr>
           <td>파일 크기</td>
           <td>호스팅 아티팩트</td>
           <td>54,648바이트 (단일 HTML)</td>
-          <td>준비 중</td>
+          <td>59,080바이트 (단일 HTML)</td>
         </tr>
         <tr>
           <td>토큰 사용량</td>
           <td>해당 없음</td>
           <td>149,329개</td>
-          <td>준비 중</td>
+          <td>출력 121,204개(제작, thinking 포함) + 46,255개(보고서, thinking 포함)</td>
+        </tr>
+        <tr>
+          <td>비용</td>
+          <td>해당 없음</td>
+          <td>—</td>
+          <td>$7.18 API 환산 (제작 $4.59 + 보고서 $2.59, Claude Max 구독 경유라 실제 과금이 아님)</td>
+        </tr>
+        <tr>
+          <td>표지 날짜</td>
+          <td>가림 (마지막 줄)</td>
+          <td>가림 (1440x900에서 다리 뒤에 숨음)</td>
+          <td>보임 (1440x900·1366x768 모두 실측, 무새판·Codex판은 가림)</td>
+        </tr>
+        <tr>
+          <td>대비</td>
+          <td>—</td>
+          <td>표지 날짜 4.15:1로 4.5:1 미달</td>
+          <td>계산+픽셀 실측 전부 통과, 날짜 8.59(1440x900) / 8.53(1366x768)</td>
         </tr>
         <tr>
           <td>남은 결함</td>
           <td>표지 마지막 줄 가림</td>
           <td>표지 날짜 가려짐 (1440x900에서 다리 뒤에 숨음), 표지 날짜 대비 4.15:1로 4.5:1 미달</td>
-          <td>준비 중</td>
+          <td>제목을 평면 사이에 끼우지 않고 전부 위에 둠 (스킬 요구 미충족), 근경 속도 4배 (스킬 권장 2-3배 초과), 알려진 문제 21건 (REPORT.md 기준)</td>
         </tr>
         <tr>
           <td>effort</td>
           <td>해당 없음</td>
           <td>High 고정으로 실행됨</td>
-          <td>준비 중 (effort 고정 금지 적용 — 실제 사용 effort는 완성 후 기재)</td>
+          <td>claude-opus-5-5, effort High — High 고정 규칙이 아니라 작업 분석으로 선택 (비교 통제 조건 맞추기 + 표지 날짜 가림 공간 추론 필요)</td>
         </tr>
       </tbody>
     </table>
@@ -111,7 +128,7 @@
 </main>
 <footer>
   <p>스킬: google-gemini/demolab nano-banana-parallax (5단계 워크플로우). 세 버전 모두 Gemini API 키 없이 만들었으며, 나노 바나나 3 투명 레이어 생성은 쓰지 않았습니다.</p>
-  <p>Opus판이 완성되면 이 페이지의 Opus판 자리와 비교표가 업데이트됩니다.</p>
+  <p>세 버전 모두 완성되었습니다.</p>
 </footer>
 </body>
 </html>

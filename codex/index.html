@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- 그림은 이 페이지를 위해 손으로 그린 인라인 SVG입니다. Nano Banana 3로 생성한 이미지는 사용하지 않았습니다.
+     화면 구상: 청계광장 입구에서 수면 가까이 내려가 다리 아래를 지나고, 산책로를 따라 마지막 물길을 조망합니다.
+     각 장면은 먹빛 남색의 원경, 번지는 물빛의 중경, 호박색 등불과 종이처럼 단정한 근경으로 구성했습니다.
+     전환 경계, 오버스캔, 기본 색상 대비는 계산으로 점검했습니다. 브라우저 캡처와 픽셀 대비 실측은 미확인. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#10192d">
+<meta name="description" content="2026 서울빛초롱축제. 청계천 물길에서 만나는 서울의 낭만, 빛의 교향곡.">
+<title>청계천에 피어난 서울의 겨울빛 | 2026 서울빛초롱축제</title>
+<style>
+:root {
+  color-scheme: dark;
+  --night: #10192d;
+  --ink: #f6ebd8;
+  --body: #e9ddca;
+  --gold: #f2c184;
+  --display: "KoPub Batang", "Batang", "AppleMyungjo", "Noto Serif CJK KR", serif;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", system-ui, sans-serif;
+  background: var(--night);
+  color: var(--ink);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body { margin: 0; overflow-x: clip; }
+[hidden] { display: none !important; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid #fad69e; outline-offset: 5px; }
+.definitions { position: absolute; width: 0; height: 0; overflow: hidden; }
+.scroll-track { height: 100vh; height: 100dvh; }
+html[data-stage-ready] .scroll-track { height: 580vh; height: 580dvh; }
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  background: var(--night);
+}
+.frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(108cqw, 192cqh);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+}
+.shot { position: absolute; inset: 0; isolation: isolate; }
+.plane {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+html[data-stage-ready]:not([data-reduced]) .shot:not([hidden]) .plane {
+  will-change: transform;
+}
+.z-scene { z-index: 0; }
+.z-mid { z-index: 2; }
+.z-near { z-index: 3; }
+.copy {
+  --copy-width: min(44cqw, 42rem);
+  position: absolute;
+  z-index: 4;
+  top: calc(50% - 24cqh);
+  left: calc(50% - 40cqw);
+  width: var(--copy-width);
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.copy h1, .copy h2 {
+  position: relative;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: -.065em;
+  line-height: 1.12;
+}
+.copy h2 { font-size: clamp(2.12rem, min(5.7cqw, 8.6cqh), 5.5rem); }
+.copy h1 span, .copy h2 span { display: block; }
+.copy p {
+  position: relative;
+  max-width: 28em;
+  margin: clamp(.8rem, 2.4cqh, 1.5rem) 0 0;
+  color: var(--body);
+  font-size: clamp(.94rem, min(1.28cqw, 2.3cqh), 1.2rem);
+  line-height: 1.78;
+  letter-spacing: -.023em;
+}
+.copy--cover {
+  z-index: 1;
+  top: calc(50% - 29cqh);
+  left: 50%;
+  width: 90cqw;
+  margin-left: -45cqw;
+  text-align: center;
+}
+.copy--cover h1 {
+  font-size: clamp(2.6rem, min(10.25cqw, 14cqh), 10rem);
+  line-height: 1.01;
+}
+.copy--cover h1 span + span { color: #f3c98f; }
+.copy--cover p { max-width: 37em; margin-inline: auto; }
+.copy .festival-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.55rem, 1.65cqw, 1.2rem);
+  margin-top: clamp(.55rem, 1.65cqh, 1.1rem);
+  color: #f2c184;
+  font-size: clamp(.76rem, min(1.12cqw, 2cqh), 1rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .075em;
+}
+.festival-date::before, .festival-date::after {
+  content: "";
+  width: clamp(.7rem, 4.2cqw, 4.2rem);
+  height: 1px;
+  background: #a78160;
+}
+.date-values { white-space: nowrap; }
+.copy--right {
+  top: calc(50% - 20cqh);
+  right: calc(50% - 40cqw);
+  left: auto;
+  text-align: right;
+}
+.copy--right p { margin-left: auto; }
+.copy--walk { top: calc(50% - 23cqh); }
+.copy--finale {
+  --copy-width: 82cqw;
+  top: calc(50% - 27cqh);
+  left: 50%;
+  margin-left: -41cqw;
+  text-align: center;
+}
+.copy--finale p { max-width: 34em; margin-inline: auto; }
+.passing-pier {
+  --face: #162535;
+  --light-edge: #354454;
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 113px, #8e8c741f 114px, #0d1927a6 115px 118px),
+    linear-gradient(90deg, #101a2a, var(--face) 19% 79%, var(--light-edge) 96%, #182435);
+}
+.passing-pier[data-material="steel"] { --face: #1b2e41; --light-edge: #435166; }
+.passing-pier[data-material="slate"] { --face: #292e3b; --light-edge: #424653; }
+.passing-pier[data-material="stone"] { --face: #263246; --light-edge: #4b4b55; }
+.site-header {
+  position: fixed;
+  z-index: 5;
+  top: max(clamp(1.05rem, 4.4dvh, 2.75rem), env(safe-area-inset-top));
+  right: max(clamp(1rem, 5.2vw, 5rem), env(safe-area-inset-right));
+  left: max(clamp(1rem, 5.2vw, 5rem), env(safe-area-inset-left));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .65rem;
+  pointer-events: none;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .56rem;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: var(--display);
+  font-size: clamp(.97rem, 1.7vw, 1.39rem);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  pointer-events: auto;
+}
+.wordmark svg { flex: none; width: 1em; height: 1.14em; color: var(--gold); }
+.header-actions { display: flex; gap: clamp(.35rem, .75vw, .7rem); }
+.action {
+  display: inline-flex;
+  min-height: 44px;
+  padding: .55rem clamp(.65rem, 1.35vw, 1.15rem);
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  border: 1px solid #9b8469;
+  border-radius: 3px;
+  background: #152134;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: clamp(.8rem, 1.05vw, .95rem);
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.action:hover { background: #27364a; }
+.action--gold { color: #152134; background: #efc184; border-color: #efc184; }
+.action--gold:hover { background: #f8d4a1; border-color: #f8d4a1; }
+.copy--finale .action { position: relative; margin-top: clamp(.85rem, 2.7cqh, 1.7rem); }
+.modal {
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #846c58;
+  border-radius: 5px;
+  background: #18263a;
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.modal::backdrop { background: #0a1121d9; }
+.modal-inner { padding: clamp(1.3rem, 5vw, 2.5rem); }
+.modal-top { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.modal h2 { margin: 0; font: 700 clamp(1.7rem, 6vw, 2.7rem)/1.15 var(--display); letter-spacing: -.065em; }
+.modal p, .modal dl { margin: 1.15rem 0 0; color: var(--body); line-height: 1.8; word-break: keep-all; }
+.modal dl div { display: grid; grid-template-columns: 4em 1fr; gap: .55rem; padding: .72rem 0; border-top: 1px solid #776654; }
+.modal dt { color: var(--gold); font-weight: 700; }
+.modal dd { margin: 0; }
+.modal .theme-name { color: var(--gold); }
+@media (max-aspect-ratio: 1/1) {
+  .copy:not(.copy--cover) {
+    --copy-width: 86cqw;
+    top: calc(50% - 29cqh);
+    right: auto;
+    left: 50%;
+    margin-left: -43cqw;
+    text-align: center;
+  }
+  .copy h2 { font-size: clamp(2.05rem, min(9.2cqw, 7cqh), 4.55rem); }
+  .copy p { margin-inline: auto; }
+  .copy--cover { top: calc(50% - 30cqh); }
+  .copy--cover h1 { font-size: clamp(2.45rem, min(11.9cqw, 11cqh), 6.2rem); }
+  .copy--cover .festival-date { margin-top: .75rem; }
+  .copy--finale .action { margin-top: .8rem; }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .copy:not(.copy--cover) { top: calc(50% - 28cqh); }
+  .copy { --copy-width: min(47cqw, 32rem); }
+  .copy--finale { --copy-width: 82cqw; }
+  .copy h2 { font-size: clamp(1.65rem, 8.4cqh, 2.7rem); }
+  .copy--cover { top: calc(50% - 32cqh); }
+  .copy--cover h1 { font-size: clamp(2.35rem, 13.5cqh, 4.4rem); }
+  .copy p { margin-top: .65rem; font-size: .9rem; line-height: 1.5; }
+  .site-header { top: .35rem; }
+}
+</style>
+</head>
+<body>
+<svg class="definitions" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#10192d"/><stop offset=".49" stop-color="#1c2943"/><stop offset=".73" stop-color="#574357"/><stop offset="1" stop-color="#794f56"/>
+    </linearGradient>
+    <linearGradient id="night-sky" x2="0" y2="1">
+      <stop stop-color="#0e182c"/><stop offset=".55" stop-color="#17253c"/><stop offset="1" stop-color="#39465d"/>
+    </linearGradient>
+    <linearGradient id="deep-sky" x2="0" y2="1">
+      <stop stop-color="#0b1428"/><stop offset=".61" stop-color="#17213a"/><stop offset="1" stop-color="#4b3e57"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#364359"/><stop offset=".32" stop-color="#253a50"/><stop offset="1" stop-color="#101d34"/>
+    </linearGradient>
+    <linearGradient id="water-dusk" x2="0" y2="1">
+      <stop stop-color="#705367"/><stop offset=".22" stop-color="#394357"/><stop offset="1" stop-color="#13263d"/>
+    </linearGradient>
+    <linearGradient id="stone" x2=".28" y2="1">
+      <stop stop-color="#526073"/><stop offset=".24" stop-color="#303d51"/><stop offset="1" stop-color="#142135"/>
+    </linearGradient>
+    <linearGradient id="understone" x2=".78" y2="1">
+      <stop stop-color="#303e50"/><stop offset=".56" stop-color="#19273a"/><stop offset="1" stop-color="#101a2b"/>
+    </linearGradient>
+    <linearGradient id="warm-stone" x2=".18" y2="1">
+      <stop stop-color="#7d635d"/><stop offset=".27" stop-color="#554c54"/><stop offset="1" stop-color="#1d2a3c"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".32" y2="1">
+      <stop stop-color="#fce4aa"/><stop offset=".46" stop-color="#ecae72"/><stop offset="1" stop-color="#9d4e56"/>
+    </linearGradient>
+    <linearGradient id="rose-paper" x2=".1" y2="1">
+      <stop stop-color="#f4cfad"/><stop offset=".52" stop-color="#cf837e"/><stop offset="1" stop-color="#713f59"/>
+    </linearGradient>
+    <linearGradient id="gold-trail" x2="1" y2=".25">
+      <stop stop-color="#e1a66f" stop-opacity="0"/><stop offset=".51" stop-color="#f4c384"/><stop offset="1" stop-color="#e1a66f" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="blue-trail" x2="1" y2=".22">
+      <stop stop-color="#8aa7bd" stop-opacity="0"/><stop offset=".53" stop-color="#8aa7bd" stop-opacity=".85"/><stop offset="1" stop-color="#8aa7bd" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="amber-halo">
+      <stop stop-color="#f9be75" stop-opacity=".46"/><stop offset=".36" stop-color="#e9a369" stop-opacity=".2"/><stop offset="1" stop-color="#da896b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lilac-halo">
+      <stop stop-color="#b986a4" stop-opacity=".34"/><stop offset="1" stop-color="#b986a4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue-halo">
+      <stop stop-color="#6389a8" stop-opacity=".32"/><stop offset="1" stop-color="#6389a8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="paper-grain" width="73" height="61" patternUnits="userSpaceOnUse">
+      <path d="M3 15h2m13 19h1m27 17h3m17-38h2M20 59h2M37 7h1M61 39h2" stroke="#dfc0a0" stroke-opacity=".18" stroke-width="1" stroke-linecap="round"/>
+      <path d="M11 44h3M54 25h2M30 14h2M69 56h1" stroke="#7993ab" stroke-opacity=".21" stroke-width="1" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="windows" width="31" height="26" patternUnits="userSpaceOnUse">
+      <path d="M5 4h7v3H5zm14 11h5v3h-5z" fill="#e7aa76" opacity=".54"/>
+      <path d="M18 4h6v3h-6zM5 15h7v2H5z" fill="#a5b4bb" opacity=".32"/>
+    </pattern>
+    <pattern id="masonry" width="145" height="54" patternUnits="userSpaceOnUse">
+      <path d="M0 1h145M0 28h145M53 1v27m58 0v26" fill="none" stroke="#a4a4a2" stroke-opacity=".14" stroke-width="2"/>
+    </pattern>
+    <g id="star">
+      <path d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9Z" fill="currentColor"/>
+    </g>
+    <g id="streetlamp">
+      <ellipse cy="-119" rx="81" ry="78" fill="url(#amber-halo)" opacity=".74"/>
+      <path d="M-10 2h20l-2-8H3v-108h-6V-6h-5z" fill="#152034"/>
+      <path d="M0-7v-103m-8 111H8" fill="none" stroke="#918170" stroke-width="1.6"/>
+      <path d="M-13-130h26l-5 21H-8z" fill="url(#paper)" stroke="#362e3b" stroke-width="3"/>
+      <path d="M-17-130 0-142l17 12z" fill="#263042" stroke="#a5846c" stroke-width="1.5"/>
+      <path d="M0-128v17m-9-9H9" fill="none" stroke="#965e53" stroke-width="1"/>
+    </g>
+    <g id="lotus">
+      <ellipse cy="8" rx="126" ry="29" fill="#121b30" opacity=".73"/>
+      <ellipse cy="16" rx="169" ry="55" fill="url(#amber-halo)" opacity=".66"/>
+      <path d="M-158 20h106m54 0h122m-206 14H78m-36 12h95" stroke="url(#gold-trail)" stroke-width="3" stroke-linecap="round" opacity=".74"/>
+      <ellipse cy="-42" rx="152" ry="107" fill="url(#amber-halo)" opacity=".72"/>
+      <path d="M0 7C-53 19-103 4-126-28c29-9 62-5 91 11C-61-43-66-73-63-87c28 6 48 21 63 47 18-26 37-42 64-48 7 26-7 52-32 72 32-17 65-21 94-12C101 7 45 19 0 7Z" fill="url(#rose-paper)" stroke="#e8ac8b" stroke-width="1.4"/>
+      <path d="M0 7c-39-7-68-29-66-60 20 1 41 14 54 38-15-30-14-57 12-90C25-74 30-47 12-15c16-24 37-39 55-39 2 29-26 53-67 61Z" fill="url(#paper)" stroke="#f9d29a" stroke-width="1.5"/>
+      <path d="M0 7c-32 1-64-7-82-27 27-5 52 3 71 19-9-17-8-37 11-57C20-39 21-17 11-1c23-18 49-24 72-19C61 1 33 9 0 7Z" fill="url(#rose-paper)" stroke="#f6c499" stroke-width="1.35"/>
+      <path d="M0-91v27m-45 6 16 21m75-21L29-37M-101-22l45 15m111 0 48-15" fill="none" stroke="#fce1ae" stroke-width="1.55" opacity=".72"/>
+      <path d="M-47 8Q0 17 47 8" fill="none" stroke="#b48b68" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="float-lamp">
+      <ellipse cy="3" rx="45" ry="19" fill="url(#amber-halo)"/>
+      <path d="M-27 5h54m-35 6h28" stroke="url(#gold-trail)" stroke-width="2"/>
+      <path d="M-13-19h26L9-3H-9z" fill="url(#paper)" stroke="#f2b77d"/>
+      <path d="M-17-19 0-28l17 9M0-18v14m-18 2h36" fill="none" stroke="#d29272" stroke-width="2"/>
+    </g>
+    <g id="walker">
+      <ellipse cy="3" rx="30" ry="6" fill="#142033" opacity=".6"/>
+      <path d="m-12-43-2 24-11 18h10l13-15 5-24m-5-4 6 24L9 0h11l-5-27-1-20" fill="#172034"/>
+      <path d="M-13-81Q0-89 13-80l8 14 5 20-7 3-9-20 5 25q-15 5-32 0l3-25-12 21-7-4 9-26z" fill="currentColor" stroke="#293042" stroke-width="1.6"/>
+      <circle cy="-93" r="11" fill="#d7a184"/>
+      <path d="M-12-95q1-15 14-14 11 1 11 14z" fill="#273247"/>
+      <path d="M-12-82q11 5 25 0l3 4-4 19-6-2 1-15q-12 2-19-3z" fill="#e2a876" opacity=".78"/>
+      <path d="M-16-41q14 4 29 0" fill="none" stroke="#e7a886" stroke-opacity=".48" stroke-width="1.3"/>
+    </g>
+    <g id="winter-grass" fill="none" stroke-linecap="round">
+      <path d="M-29 0q-5-75-54-114M-18 0q1-91-17-137M-8 0q-2-106 24-149M1 0q11-106 56-128M13 0q28-77 74-89M22 0q22-43 78-54" stroke="#132238" stroke-width="6"/>
+      <path d="M-49-86l-24-21m42 10-8-34m47 27 8-41m22 48 18-26m3 56 24-19m-13 44 24-9" stroke="#9c795e" stroke-opacity=".65" stroke-width="2"/>
+    </g>
+  </defs>
+</svg>
+
+<main class="stage" id="stage">
+  <div class="frame">
+    <section class="shot" aria-labelledby="cover-heading">
+      <svg class="plane z-scene" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+        <rect width="1600" height="900" fill="url(#dusk)"/>
+        <ellipse cx="804" cy="495" rx="785" ry="206" fill="url(#lilac-halo)"/>
+        <ellipse cx="1200" cy="476" rx="455" ry="197" fill="url(#amber-halo)" opacity=".37"/>
+        <g fill="#b8b5cb" opacity=".7">
+          <circle cx="145" cy="153" r="1.4"/><circle cx="277" cy="95" r="2"/><circle cx="406" cy="182" r="1.1"/><circle cx="586" cy="140" r="1.4"/><circle cx="734" cy="105" r="1"/><circle cx="873" cy="162" r="1.1"/><circle cx="990" cy="106" r="1.6"/><circle cx="1073" cy="211" r="1.2"/><circle cx="1281" cy="83" r="1.5"/><circle cx="1437" cy="177" r="2"/><circle cx="1508" cy="113" r="1.4"/>
+        </g>
+        <circle cx="1180" cy="169" r="79" fill="url(#amber-halo)" opacity=".54"/>
+        <path d="M1186 140a30 30 0 1 0 24 47 28 28 0 0 1-24-47Z" fill="#eecda0" opacity=".86"/>
+        <path d="M0 390q140-16 239 38t204 28q107-26 190 21t176 20q101-31 194-20t205-38q162-62 392-61v213H0Z" fill="#313b53"/>
+        <path d="M0 449q132-40 239 3t230 36q119-15 209 23t216 2q104-34 232-16t246-33q95-38 228-36v173H0Z" fill="#25354a"/>
+        <path d="M0 432h68v-34h92v68h38v-82h82v27h31v70h70v-35h76v29h60v29h93v70H0Zm1600-38h-87v28h-50v-60h-86v44h-48v58h-37v-42h-68v69h-52v-22h-80v32h-66v61h574Z" fill="#1d2c42"/>
+        <path d="M18 442h50v-44h92v68h38v-82h82v27h31v90H18Zm1303 22h8v-58h48v-44h86v60h50v-28h87v110h-279Z" fill="url(#windows)"/>
+        <path d="M352 493v-53h28m-20 0v-29m-3 21h8m-12 5h19M1406 362v-30h3v30m-15 1h30" fill="none" stroke="#526077" stroke-width="2"/>
+        <path d="M0 539q313-37 572 13 226 36 458-4 240-38 570-3v355H0Z" fill="url(#water-dusk)"/>
+        <path d="M0 570q310-12 479 6t346 3q170-16 318-12t457 6M0 674q279-31 477-7t305 7q182-15 402-7t416 12M0 761q331-24 631 7t544-14q204-33 425-9" fill="none" stroke="url(#blue-trail)" stroke-width="3" opacity=".67"/>
+        <path d="M574 603h52m36-9h96m26 5h48m87 11h139m-411 20h75m20 14h240m-375 35h114m67 29h173m-231 57h177m-229 26h343m-421 41h162" stroke="url(#gold-trail)" stroke-width="4" stroke-linecap="round" opacity=".67"/>
+        <rect width="1600" height="900" fill="url(#paper-grain)" opacity=".55"/>
+      </svg>
+      <div class="copy copy--cover">
+        <h1 id="cover-heading"><span data-qa>청계천에 피어난</span><span data-qa>서울의 겨울빛</span></h1>
+        <p data-qa>2026 서울빛초롱축제에서 물길을 따라 서울의 낭만을 만나보세요.</p>
+        <p class="festival-date"><span class="date-values" data-qa><time datetime="2026-12-11">2026.12.11</time> ~ <time datetime="2027-01-31">2027.1.31</time></span></p>
+      </div>
+      <svg class="plane z-mid" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+        <path d="M0 526 409 531l246 47L0 776ZM1600 521l-353 14-289 48 642 195Z" fill="url(#stone)"/>
+        <path d="M0 545 412 545l236 37L0 716ZM1600 545l-349 2-281 35 630 140Z" fill="#1d2d44"/>
+        <path d="M0 572q277-8 553 7l91 7L0 676Zm1600-3q-265-8-526 9l-98 9 624 95Z" fill="#5c515b"/>
+        <path d="M0 571q277-8 553 7l91 7M1600 570q-265-8-526 9l-98 8" fill="none" stroke="#bc8d74" stroke-width="2.3"/>
+        <path d="M468 526q339-33 676 0v52h-89q-25-29-91-31t-96 31H748q-29-30-91-30t-92 30h-97Z" fill="url(#understone)"/>
+        <path d="M468 526q339-33 676 0m-676 11q330-32 676 0" fill="none" stroke="#b29b82" stroke-width="3"/>
+        <path d="M560 518v13m61-18v13m62-17v13m61-15v13m62-14v13m62-12v13m61-11v13m62-10v13m61-8v13" stroke="#a98a73" stroke-width="2"/>
+        <g color="#e6b47c">
+          <use href="#streetlamp" transform="translate(495 553) scale(.4)"/><use href="#streetlamp" transform="translate(591 539) scale(.34)"/><use href="#streetlamp" transform="translate(1018 539) scale(.34)"/><use href="#streetlamp" transform="translate(1110 552) scale(.4)"/>
+          <use href="#streetlamp" transform="translate(322 574) scale(.63)"/><use href="#streetlamp" transform="translate(1285 572) scale(.6)"/>
+        </g>
+        <path d="M257 594q-39-30-9-72 21-29 16-84 51 37 60 79 10 48-24 76Z" fill="#4b566e"/>
+        <path d="M264 438q11 35-13 80-10 20-11 31m35-95q13 31-12 76-13 24-9 45m33-105q14 34-9 72-11 22-9 41m28-98q17 35-8 75l-10 27m27-81q13 29-7 63l-9 19" fill="none" stroke="#be6e70" stroke-width="5" stroke-linecap="round"/>
+        <path d="M272 453q48 37 50 74 2 29-15 46" fill="none" stroke="#7c9eb2" stroke-width="4"/>
+        <path d="M587 663q73-8 139-7m35-15q102-8 185-4m-386 74q174-18 273-5m-72 27q145-4 240-14m-390 69q186-13 303-6m-192 54h278" fill="none" stroke="url(#gold-trail)" stroke-width="3" opacity=".8"/>
+        <use href="#float-lamp" transform="translate(747 636) scale(.57)"/><use href="#float-lamp" transform="translate(876 628) scale(.48)"/><use href="#float-lamp" transform="translate(822 675) scale(.83)"/>
+      </svg>
+      <svg class="plane z-near" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+        <path d="M0 658 371 731l170 169H0Zm1600 6-366 67-188 169h554Z" fill="url(#understone)"/>
+        <path d="M0 650 371 728l170 172-39-7-139-145L0 682Zm1600 7-367 73-191 170 55-11 153-140 350-60Z" fill="url(#warm-stone)"/>
+        <path d="m0 728 394 53m-394-4 444 62M1600 722l-400 60m400-12-454 65" stroke="#687184" stroke-width="2" opacity=".6"/>
+        <path d="M0 322q58 12 132 44 64 28 121 32 76-13 156 20-124-18-159-5-92-4-160-27L0 360Zm1600 39q-75 1-132 33t-126 46q-52-3-101 20 59-7 105-4 80-13 139-38 60-24 115-18Z" fill="#121d31"/>
+        <path d="M33 354q65-4 115-28m-33 49q59 11 91 40m8-13q35-17 62-43m-2 49q72-2 126 39m1143-66q-32-17-54-49m-22 65q-48 0-89-16m-44 63q-30-7-61-29m65 29q-53 15-86 47" fill="none" stroke="#142035" stroke-width="5" stroke-linecap="round"/>
+        <g fill="#ba986e" opacity=".48">
+          <circle cx="150" cy="324" r="3"/><circle cx="279" cy="357" r="3"/><circle cx="210" cy="414" r="2"/><circle cx="402" cy="447" r="2"/><circle cx="1269" cy="416" r="2"/><circle cx="1490" cy="331" r="3"/>
+        </g>
+        <use href="#winter-grass" transform="translate(178 900) scale(1.33)"/>
+        <use href="#winter-grass" transform="translate(1423 900) scale(1.2)"/>
+        <use href="#lotus" transform="translate(923 811) scale(.69)"/>
+        <use href="#float-lamp" transform="translate(1223 820) scale(1.45)"/>
+      </svg>
+    </section>
+
+    <section class="shot" aria-labelledby="lantern-heading" hidden>
+      <svg class="plane z-scene" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+        <rect width="1600" height="900" fill="url(#night-sky)"/>
+        <ellipse cx="1188" cy="491" rx="630" ry="258" fill="url(#blue-halo)"/>
+        <ellipse cx="969" cy="544" rx="518" ry="157" fill="url(#lilac-halo)"/>
+        <path d="M0 479q148-38 258-8t227 21q180-19 294 13t238-11q124-40 263-51t320-39v176H0Z" fill="#26354a"/>
+        <path d="M0 462h74v42h44v-22h80v46h42v-33h67v30h53v-47h62v40h65v-15h54v28h64v-17h88v58H0Zm1600-29h-63v-37h-71v20h-42v-54h-71v54h-46v-39h-100v79h-52v-21h-60v63h-55v-12h-84v34h-88v44h732Z" fill="#1a2a40"/>
+        <path d="M118 482h80v63h-80zm242-4h62v63h-62zm735-43h60v95h-60zm112-58h100v153h-100zm146-15h71v168h-71zm113 34h71v134h-71z" fill="url(#windows)" opacity=".82"/>
+        <path d="M1287 379v-39l4-13 4 13v39m111-17v-24m-12 13h28m94 45v-21" fill="none" stroke="#69768a" stroke-width="2"/>
+        <g fill="#cebdc0" opacity=".64">
+          <circle cx="168" cy="138" r="1.5"/><circle cx="475" cy="202" r="1.5"/><circle cx="667" cy="107" r="1.2"/><circle cx="875" cy="177" r="1.2"/><circle cx="1094" cy="116" r="1.9"/><circle cx="1260" cy="196" r="1.4"/><circle cx="1438" cy="131" r="1.6"/>
+        </g>
+        <path d="M0 579q248-48 474-28 166 14 340 7t343-14q222-12 443 27v329H0Z" fill="url(#water)"/>
+        <path d="M0 576q233-33 473-23t324 12q172-13 335-17t468 23M0 641q280-19 559-2t506-9q276-21 535 4M0 725q268-28 481-13t544 7 575-4M0 821q339-25 576-12t519 1 505-11" fill="none" stroke="url(#blue-trail)" stroke-width="3" opacity=".52"/>
+        <path d="M774 571h144m-176 22h280m-275 27h183m66 9h132m-97 34h215m-489 15h147m139 15h268" fill="none" stroke="url(#gold-trail)" stroke-width="3" opacity=".49"/>
+        <rect width="1600" height="900" fill="url(#paper-grain)" opacity=".56"/>
+      </svg>
+      <svg class="plane z-mid" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+        <path d="M0 522q370 17 762 45L0 653Zm1600-9q-407 17-739 54l739 81Z" fill="url(#stone)"/>
+        <path d="M0 526q359 18 758 42m842-52q-377 12-740 52M0 544q399 13 693 29m907-40q-390 11-676 41" fill="none" stroke="#a18a76" stroke-width="2.5" opacity=".75"/>
+        <path d="M0 592q369-9 674-13M1600 587q-343-7-670-8" fill="none" stroke="#1a293e" stroke-width="5" opacity=".75"/>
+        <g>
+          <use href="#streetlamp" transform="translate(158 549) scale(.43)"/><use href="#streetlamp" transform="translate(339 555) scale(.34)"/><use href="#streetlamp" transform="translate(506 561) scale(.29)"/>
+          <use href="#streetlamp" transform="translate(1461 542) scale(.5)"/><use href="#streetlamp" transform="translate(1287 547) scale(.39)"/><use href="#streetlamp" transform="translate(1129 552) scale(.31)"/>
+          <use href="#float-lamp" transform="translate(831 593) scale(.5)"/><use href="#float-lamp" transform="translate(916 602) scale(.57)"/><use href="#float-lamp" transform="translate(1003 615) scale(.61)"/><use href="#float-lamp" transform="translate(705 620) scale(.65)"/><use href="#float-lamp" transform="translate(864 644) scale(.7)"/><use href="#float-lamp" transform="translate(1204 656) scale(.86)"/>
+        </g>
+        <path d="M667 605q156-6 310-2m-379 34q141-9 286-6m96 26q111-4 267-2M402 692q160-16 389-12m1 26q170 1 284-11m-617 55q221-16 419-14m59 31q189-1 375-18m-512 42q224 0 495-10" fill="none" stroke="url(#gold-trail)" stroke-width="3.5" stroke-linecap="round" opacity=".72"/>
+        <path d="M0 656q178-10 369 1m-125 62q125-16 328-12m474 4q211-20 554-3M0 796q210-14 463-10m-357 58q251-21 537-13m493 1q281-18 464-7" fill="none" stroke="url(#blue-trail)" stroke-width="4" opacity=".72"/>
+      </svg>
+      <svg class="plane z-near" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+        <path d="M0 782q116 2 213 40l188 78H0Zm1600 22q-125 0-274 96h274Z" fill="#15243a"/>
+        <path d="M0 779q116 2 213 40l188 81h-33l-164-66Q110 799 0 799Zm1600 22q-125 0-274 99h25q157-90 249-82Z" fill="url(#warm-stone)"/>
+        <use href="#lotus" transform="translate(1118 741) scale(1.33)"/>
+        <use href="#lotus" transform="translate(748 715) scale(.85)"/>
+        <use href="#lotus" transform="translate(896 864) scale(1.31)"/>
+        <use href="#lotus" transform="translate(1414 866) scale(1.12)"/>
+        <use href="#lotus" transform="translate(384 847) scale(.9)"/>
+        <use href="#winter-grass" transform="translate(116 910) scale(1.1)"/>
+        <use href="#winter-grass" transform="translate(1477 910) scale(-1.07 1.07)"/>
+      </svg>
+      <div class="copy">
+        <h2 id="lantern-heading"><span data-qa>물결 위에 뜬</span><span data-qa>빛을 만나요</span></h2>
+        <p data-qa>물 위에 뜬 등불이 물결마다 길게 번져요. 난간에 기대어 가까운 등 하나를 눈으로 따라가 보세요.</p>
+      </div>
+    </section>
+
+    <section class="shot" aria-labelledby="bridge-heading" hidden>
+      <svg class="plane z-scene" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+        <rect width="1600" height="900" fill="url(#night-sky)"/>
+        <ellipse cx="730" cy="551" rx="488" ry="173" fill="url(#amber-halo)" opacity=".73"/>
+        <path d="M0 497q190-73 369-15t334 4q143-48 306-12t337-15q109-28 254-15v185H0Z" fill="#2a384e"/>
+        <path d="M0 517h113v-29h75v56h45v-38h92v39h54v-26h77v-37h70v67h39v-38h68v42h47v-70h84v25h43v-61h103v94h49v-31h91v48h73v-21h72v-32h71v41h73v-41h84v84H0Z" fill="#27364a"/>
+        <path d="M113 488h75v91h-75zm120 18h92v69h-92zm223-24h70v92h-70zm109 29h68v66h-68zm115-28h84v96h-84zm127-36h103v132H807zm152 63h91v68h-91zm236-5h71v69h-71z" fill="url(#windows)"/>
+        <path d="M808 448h100m-76 18h56m-299 58h22m79-27h64m271 26h14m-703 35h82" stroke="#c39976" stroke-width="2" opacity=".7"/>
+        <path d="M0 602q217-32 477-18 302 24 559-7 233-16 564 16v307H0Z" fill="url(#water)"/>
+        <path d="M488 607h418m-407 17h563m-426 24h359m-288 19h242m-361 31h268m-176 29h278m-475 39h617m-469 32h460" fill="none" stroke="url(#gold-trail)" stroke-width="3" stroke-linecap="round" opacity=".81"/>
+        <path d="M0 687q200-13 391 0m610-11q309-25 599-12M0 795q297-14 516 0m533-48q230-18 551-7M0 861q219-12 494 0m533-7q290-17 573-6" fill="none" stroke="url(#blue-trail)" stroke-width="3" opacity=".68"/>
+        <rect width="1600" height="900" fill="url(#paper-grain)" opacity=".45"/>
+      </svg>
+      <svg class="plane z-mid" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+        <path d="M0 120q800 145 1600-7v149q-340-57-544-58-151-3-333 31-254-12-390 48T0 411Z" fill="url(#understone)"/>
+        <path d="M0 221q390-33 704-24t896-40M0 268q340-91 589-79m342-12q281-15 669 45" fill="none" stroke="#68758a" stroke-width="3" opacity=".45"/>
+        <path d="M287 255 520 212l-22 79-42 33-20 295-156 40 17-316-58-46Z" fill="url(#stone)"/>
+        <path d="m286 264 193-32-42 52-63 36-17 319-77 20 17-317-58-46Z" fill="#253348"/>
+        <path d="M387 314l-23 324m-73-191 151-23m-159 89 154-26m-157 80 154-28" fill="none" stroke="#738098" opacity=".31" stroke-width="2"/>
+        <path d="M1138 205q132 6 211 23l35 55-39 52 22 321-153-45-21-281-39-40Z" fill="url(#understone)"/>
+        <path d="M1244 309l22 317m-60-215 143 30m-140 32 144 32m-139 32 142 37" fill="none" stroke="#748096" opacity=".28" stroke-width="2"/>
+        <path d="M0 636q268-4 564-56l136 7L0 775Zm1600-12q-258 11-618-44l-104 9 722 181Z" fill="url(#stone)"/>
+        <path d="M0 667q369-25 568-80m1032 73q-369-18-616-73" fill="none" stroke="#bc906e" stroke-width="3" opacity=".7"/>
+        <path d="M0 719q374-47 543-92m1057 96q-404-46-568-91" fill="none" stroke="#899098" stroke-width="2.2" opacity=".4"/>
+        <use href="#streetlamp" transform="translate(522 605) scale(.46)"/><use href="#streetlamp" transform="translate(1033 608) scale(.5)"/>
+        <use href="#float-lamp" transform="translate(735 637) scale(.57)"/><use href="#float-lamp" transform="translate(842 626) scale(.46)"/>
+        <path d="M514 704h214m46-26h200m-490 63h588m-447 47h299" fill="none" stroke="url(#gold-trail)" stroke-width="4" opacity=".56"/>
+      </svg>
+      <svg class="plane z-near" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+        <path d="M0 0h1600v267l-215-29Q1280 68 886 106q-304-13-518 63-111 41-164 149L0 393Z" fill="url(#understone)"/>
+        <path d="M0 251q170-18 302-95Q490 31 881 61q283-38 493 95l226 36m-1600 90q184-19 317-100Q506 62 881 81q288-36 485 103l234 40" fill="none" stroke="#5c6a7c" stroke-width="3" opacity=".56"/>
+        <path d="M0 250 296 182l-66 188-38 301 28 130L0 900Zm1600-51-196-22 34 179 4 320-31 145 189 79Z" fill="url(#understone)"/>
+        <path d="M0 250 296 182l-66 188-38 301 28 130L0 900Zm1600-51-196-22 34 179 4 320-31 145 189 79Z" fill="url(#masonry)" opacity=".68"/>
+        <path d="M0 799 212 760l100 36-88 104H0Zm1600-12-162-38-183 50 121 101h224Z" fill="#172539"/>
+        <path d="M0 799 212 760l100 36m1288-9-162-38-183 50" fill="none" stroke="#9d8c79" stroke-width="5"/>
+        <ellipse cx="226" cy="431" rx="174" ry="138" fill="url(#amber-halo)" opacity=".74"/>
+        <path d="m201 395 39-10-5 43-32 9Z" fill="url(#paper)" stroke="#624c49" stroke-width="4"/>
+        <path d="m218 394-1 38m-18-16 37-10" stroke="#926456" stroke-width="2"/>
+        <path d="M374 842q176-22 304-15m135 11q232-14 382-45" fill="none" stroke="url(#blue-trail)" stroke-width="5" opacity=".57"/>
+      </svg>
+      <div class="copy copy--right">
+        <h2 id="bridge-heading"><span data-qa>다리 아래에서</span><span data-qa>서울을 다시 봐요</span></h2>
+        <p data-qa>교각 사이로 맞은편 창들이 하나씩 보여요. 낮에 지나친 다리도 이 시간에는 다른 풍경을 내어줘요.</p>
+      </div>
+    </section>
+
+    <section class="shot" aria-labelledby="walk-heading" hidden>
+      <svg class="plane z-scene" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+        <rect width="1600" height="900" fill="url(#deep-sky)"/>
+        <ellipse cx="1267" cy="461" rx="573" ry="262" fill="url(#blue-halo)"/>
+        <ellipse cx="964" cy="564" rx="574" ry="166" fill="url(#amber-halo)" opacity=".6"/>
+        <path d="M0 525q157-45 274-27t227 6q92-14 205 10t250-14q147-49 286-16t358-48v181H0Z" fill="#28364d"/>
+        <path d="M0 519h93v-38h66v46h38v-19h61v37h52v-25h84v28h76v-17h68v31h140v64H0Zm1600-110h-95v49h-31v-35h-71v71h-56v-36h-62v56h-81v-42h-92v48h-88v36h-67v-29h-82v62h-62v46h797Z" fill="#1d2b42"/>
+        <path d="M93 481h66v65H93zm217 39h84v49h-84zm802-48h92v103h-92zm173-14h62v115h-62zm118-35h71v148h-71zm102-14h95v160h-95z" fill="url(#windows)" opacity=".75"/>
+        <path d="M0 572q251-31 486 4t428-15q226-51 686 9v330H0Z" fill="url(#water)"/>
+        <path d="M0 594q269-24 458-7t452-4m-910 69q218-22 389-7t434-15m-823 110q205-21 360-9t415-23m-775 143q296-13 469-16" fill="none" stroke="url(#blue-trail)" stroke-width="3.5" opacity=".71"/>
+        <path d="M225 613h384m-286 27h319m-483 33h260m-292 69h406m-348 44h234m-265 69h398" fill="none" stroke="url(#gold-trail)" stroke-width="3" opacity=".62"/>
+        <g fill="#c9b8c1" opacity=".68">
+          <circle cx="216" cy="128" r="1.5"/><circle cx="404" cy="171" r="1.1"/><circle cx="566" cy="108" r="1.2"/><circle cx="734" cy="159" r="1.5"/><circle cx="986" cy="122" r="1.1"/><circle cx="1247" cy="131" r="1.9"/><circle cx="1496" cy="99" r="1.3"/>
+        </g>
+        <rect width="1600" height="900" fill="url(#paper-grain)" opacity=".54"/>
+      </svg>
+      <svg class="plane z-mid" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+        <path d="M807 563q-72 33-119 77-76 39-177 76T239 900h1361V563q-475-28-793 0Z" fill="url(#stone)"/>
+        <path d="M839 565q-64 37-107 81-83 46-183 83T279 900h1321V587q-482-39-761-22Z" fill="url(#warm-stone)"/>
+        <path d="M841 565q-65 37-107 81-84 46-185 83T279 900" fill="none" stroke="#c99b77" stroke-width="4" opacity=".75"/>
+        <path d="M846 587q212-14 560 8m-603 30q325-4 705 34M740 683q364-3 860 65M596 738q475 20 994 96M470 805q460 6 854 95" fill="none" stroke="#ada09a" stroke-width="2" opacity=".34"/>
+        <path d="m916 572-35 50m143-45-19 90m172-84 7 123m154-107 48 152m-612-81-78 159m-166-15-109 86m472-172-27 172m168-149 24 149" fill="none" stroke="#a69d96" stroke-width="2" opacity=".27"/>
+        <path d="M857 568q-64 36-112 86-95 53-204 98m316-171q-67 37-112 89-97 56-204 103" fill="none" stroke="#263348" stroke-width="3"/>
+        <path d="M857 563v24m-50 4v25m-61 30v28m-57 5v29m-67 8v30m-81 2v35" stroke="#263348" stroke-width="4"/>
+        <ellipse cx="952" cy="661" rx="180" ry="58" fill="url(#amber-halo)" opacity=".75"/>
+        <ellipse cx="1231" cy="746" rx="265" ry="77" fill="url(#amber-halo)"/>
+        <use href="#streetlamp" transform="translate(844 599) scale(.43)"/>
+        <use href="#streetlamp" transform="translate(940 652) scale(.79)"/>
+        <use href="#streetlamp" transform="translate(1195 728) scale(1.21)"/>
+        <use href="#walker" transform="translate(858 637) scale(.53)" color="#9b6b6a"/>
+        <use href="#walker" transform="translate(898 644) scale(-.59 .59)" color="#607686"/>
+        <use href="#walker" transform="translate(976 710) scale(.84)" color="#ab795d"/>
+        <use href="#walker" transform="translate(1052 722) scale(-.92 .92)" color="#755568"/>
+        <path d="M59 674q150-12 306-5m-367 100q192-10 346-1m-207 56q187-9 304-6" fill="none" stroke="url(#gold-trail)" stroke-width="3.5" opacity=".75"/>
+      </svg>
+      <svg class="plane z-near" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+        <path d="M1600 122q-86 85-158 187t-48 197q26 106 5 237l-33 157h234Z" fill="url(#understone)"/>
+        <path d="M1598 273q-100 64-128 148t-4 185q18 79-4 198l-17 96" fill="none" stroke="#525267" stroke-width="4" opacity=".82"/>
+        <path d="M1490 370q-93-67-186-88t-201-14m231 18q-49-51-93-113m67 107q-76 9-137 40m237-6q-31-81-14-145m-145 18-84-31m54 102-73-20m30 83-59 34" fill="none" stroke="#192538" stroke-width="9" stroke-linecap="round"/>
+        <path d="M1383 856q36-67 92-85m-67 70q56-25 109-29" fill="none" stroke="#826e67" stroke-width="4" opacity=".7"/>
+        <path d="M0 834q198-39 401-31l-97 97H0Z" fill="url(#understone)"/>
+        <path d="M0 830q198-41 401-30l-20 20Q177 810 0 854Z" fill="url(#warm-stone)"/>
+        <use href="#winter-grass" transform="translate(153 906) scale(1.05)"/>
+        <use href="#streetlamp" transform="translate(683 867) scale(1.59)"/>
+        <use href="#walker" transform="translate(1244 852) scale(1.35)" color="#486979"/>
+        <use href="#walker" transform="translate(1334 878) scale(-1.48 1.48)" color="#8a594e"/>
+      </svg>
+      <div class="copy copy--walk">
+        <h2 id="walk-heading"><span data-qa>겨울밤은 천천히</span><span data-qa>걸을수록 좋아요</span></h2>
+        <p data-qa>가로등 아래를 지나면 옆 사람의 발걸음이 가까워져요. 따뜻하게 입고 물가를 따라 나란히 걸어보세요.</p>
+      </div>
+    </section>
+
+    <section class="shot" aria-labelledby="finale-heading" hidden>
+      <svg class="plane z-scene" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+        <rect width="1600" height="900" fill="url(#deep-sky)"/>
+        <ellipse cx="793" cy="555" rx="689" ry="236" fill="url(#lilac-halo)"/>
+        <ellipse cx="809" cy="588" rx="485" ry="181" fill="url(#amber-halo)" opacity=".83"/>
+        <ellipse cx="1375" cy="221" rx="396" ry="309" fill="url(#blue-halo)" opacity=".75"/>
+        <path d="M151 275Q379 147 614 158m478-30q182 2 357 93M238 298q147-90 290-101m601-36q171 17 272 82M550 127q234-45 466-18" fill="none" stroke="#b597a2" stroke-width="1.4" opacity=".38"/>
+        <g color="#ebbc86">
+          <use href="#star" transform="translate(252 240) scale(.62)"/><use href="#star" transform="translate(388 181) scale(.84)"/><use href="#star" transform="translate(632 140) scale(.5)"/><use href="#star" transform="translate(787 100) scale(.72)"/><use href="#star" transform="translate(967 137) scale(.5)"/><use href="#star" transform="translate(1202 155) scale(.72)"/><use href="#star" transform="translate(1339 211) scale(.88)"/>
+        </g>
+        <g fill="#c9b7c0" opacity=".82">
+          <circle cx="120" cy="117" r="1.4"/><circle cx="200" cy="190" r="2"/><circle cx="309" cy="105" r="1.6"/><circle cx="471" cy="133" r="2.2"/><circle cx="539" cy="173" r="1.3"/><circle cx="701" cy="119" r="1.6"/><circle cx="875" cy="113" r="1.3"/><circle cx="1040" cy="148" r="1.7"/><circle cx="1138" cy="105" r="1.4"/><circle cx="1277" cy="122" r="1.3"/><circle cx="1387" cy="171" r="2.2"/><circle cx="1481" cy="125" r="1.5"/><circle cx="1463" cy="267" r="1.8"/>
+        </g>
+        <path d="M0 503q152-73 296-27 108 35 234 26 114-8 204 33 116 38 244-5 128-44 230-52 154-44 392-15v182H0Z" fill="#303d54"/>
+        <path d="M0 495h83v-49h87v36h46v-73h91v55h45v-24h62v52h45v-26h72v58h56v-13h87v29h67v69H0Zm1600-37h-68v-43h-87v38h-43v-81h-103v61h-67v-26h-79v79h-65v-26h-70v60h-58v-18h-72v36h-75v78h787Z" fill="#202e45"/>
+        <path d="M83 446h87v107H83zm133-37h91v148h-91zm136 31h62v121h-62zm107 26h72v100h-72zm559-6h70v121h-70zm135-53h79v161h-79zm146-35h103v188h-103zm146 43h87v141h-87z" fill="url(#windows)"/>
+        <path d="M245 408v-31h21v31m66 51v-24m848-29v-22h26v22m128-35v-27m-8 12h16" fill="none" stroke="#778195" stroke-width="2.1"/>
+        <path d="M0 576q251-24 545 3 225 22 470-5 286-28 585 4v322H0Z" fill="url(#water-dusk)"/>
+        <path d="M659 602h280m-327 19h351m-370 29h444m-525 39h615m-630 51h528m-548 55h680m-621 64h642" fill="none" stroke="url(#gold-trail)" stroke-width="4" opacity=".65"/>
+        <path d="M0 657q303-37 546-9m513-2q243-30 541-6M0 751q244-28 501-11m560-1q262-28 539-15M0 865q250-17 447-8m694-21q267-25 459-18" fill="none" stroke="url(#blue-trail)" stroke-width="3" opacity=".64"/>
+        <rect width="1600" height="900" fill="url(#paper-grain)" opacity=".6"/>
+      </svg>
+      <svg class="plane z-mid" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+        <path d="M0 553q401 5 743 41-124 20-232 85T0 873Zm1600-5q-405 4-735 46 151 28 272 104t463 143Z" fill="url(#stone)"/>
+        <path d="M0 578q391-10 742 16-123 23-232 86T0 829Zm1600-8q-407-8-735 24 116 22 252 94t483 119Z" fill="url(#warm-stone)"/>
+        <path d="M0 578q391-10 742 16-123 23-232 86T0 829m1600-259q-407-8-735 24 116 22 252 94t483 119" fill="none" stroke="#c79774" stroke-width="3.5" opacity=".85"/>
+        <path d="M0 606q378-22 635-3m-635 33q269-22 484-16m1116-19q-382-18-631 2m631 21q-252-12-457-5" fill="none" stroke="#8d8590" stroke-width="2" opacity=".56"/>
+        <path d="M667 565q133-17 266 0v38h-24q-24-20-70-20t-58 20h-23q-19-20-47-20t-29 20h-15Z" fill="#243044"/>
+        <path d="M667 565q133-17 266 0m-266 8q133-17 266 0" fill="none" stroke="#c99b7b" stroke-width="2.3"/>
+        <g>
+          <use href="#streetlamp" transform="translate(177 670) scale(.78)"/><use href="#streetlamp" transform="translate(325 650) scale(.61)"/><use href="#streetlamp" transform="translate(458 626) scale(.47)"/><use href="#streetlamp" transform="translate(588 611) scale(.36)"/><use href="#streetlamp" transform="translate(708 595) scale(.25)"/>
+          <use href="#streetlamp" transform="translate(1427 677) scale(.84)"/><use href="#streetlamp" transform="translate(1269 654) scale(.64)"/><use href="#streetlamp" transform="translate(1142 628) scale(.47)"/><use href="#streetlamp" transform="translate(1014 609) scale(.35)"/><use href="#streetlamp" transform="translate(894 596) scale(.25)"/>
+          <use href="#float-lamp" transform="translate(785 626) scale(.46)"/><use href="#float-lamp" transform="translate(844 647) scale(.61)"/><use href="#float-lamp" transform="translate(739 657) scale(.5)"/><use href="#float-lamp" transform="translate(915 680) scale(.63)"/><use href="#float-lamp" transform="translate(697 704) scale(.65)"/><use href="#float-lamp" transform="translate(820 730) scale(.83)"/><use href="#float-lamp" transform="translate(1010 757) scale(.93)"/>
+        </g>
+        <path d="M574 681h202m48 26h164m-448 45h312m-236 46h404m-484 52h591" fill="none" stroke="url(#gold-trail)" stroke-width="3" opacity=".71"/>
+      </svg>
+      <svg class="plane z-near" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+        <path d="M0 720q207 26 336 87t182 93H0Zm1600-8q-216 31-350 96l-175 92h525Z" fill="url(#understone)"/>
+        <path d="M0 720q207 26 336 87t182 93l-46-3-146-72Q186 769 0 752Zm1600-8q-216 31-350 96l-175 92 62-8 125-64q130-60 338-87Z" fill="url(#warm-stone)"/>
+        <path d="M0 780q217 30 351 97m1249-107q-233 39-359 103" fill="none" stroke="#798498" stroke-width="2.5" opacity=".64"/>
+        <use href="#winter-grass" transform="translate(246 910) scale(1.1)"/>
+        <use href="#winter-grass" transform="translate(1432 907) scale(-1.25 1.25)"/>
+        <use href="#streetlamp" transform="translate(102 836) scale(1.75)"/>
+        <use href="#streetlamp" transform="translate(1487 841) scale(1.64)"/>
+        <use href="#lotus" transform="translate(902 863) scale(.87)"/>
+        <use href="#float-lamp" transform="translate(692 835) scale(1.05)"/>
+        <path d="M438 863q158-15 323-9m-184 32q199-14 348-7m83-25q121-15 198-39" fill="none" stroke="url(#blue-trail)" stroke-width="4" opacity=".74"/>
+      </svg>
+      <div class="copy copy--finale">
+        <h2 id="finale-heading"><span data-qa>서울의 빛이</span><span data-qa>한곳에 모이는 밤</span></h2>
+        <p data-qa>지나온 서울과 오늘의 서울, 앞으로의 서울을 네 악장에 담았어요. 마지막으로 물길을 길게 바라보면 흩어졌던 빛이 한눈에 들어와요.</p>
+        <button class="action action--gold" type="button" data-dialog="visit" aria-haspopup="dialog" data-qa>
+          관람 안내
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 8h10m-4-4.1 4 4.1-4 4.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+  </div>
+  <div class="passing-pier" id="passing-pier" aria-hidden="true" hidden></div>
+</main>
+
+<div id="top" class="scroll-track" aria-hidden="true"></div>
+
+<header class="site-header" id="site-header" hidden inert>
+  <a class="wordmark" href="#top" aria-label="서울빛초롱축제 처음으로" data-qa>
+    <svg viewBox="0 0 24 28" fill="none" aria-hidden="true" focusable="false">
+      <path d="M12 2v4m-6 1h12m-1 15H7m5 1v4M12 6c-5 0-9 3.3-9 8s4 8 9 8 9-3.3 9-8-4-8-9-8Zm0 0c-2 1.4-3.4 4-3.4 8s1.4 6.6 3.4 8m0-16c2 1.4 3.4 4 3.4 8S14 20.6 12 22" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+    </svg>
+    서울빛초롱축제
+  </a>
+  <div class="header-actions">
+    <button class="action action--gold" type="button" data-dialog="visit" aria-haspopup="dialog" data-qa>관람 안내</button>
+    <button class="action" type="button" data-dialog="about" aria-haspopup="dialog" data-qa>소개</button>
+  </div>
+</header>
+
+<dialog class="modal" id="visit" aria-labelledby="visit-title">
+  <div class="modal-inner">
+    <div class="modal-top">
+      <h2 id="visit-title">관람 안내</h2>
+      <form method="dialog"><button class="action" value="close" autofocus>닫기</button></form>
+    </div>
+    <p>2026 서울빛초롱축제는 청계천 물길을 따라 이어져요. 다리 위에서는 물길 전체를, 산책로에서는 등불을 가까이 바라볼 수 있어요.</p>
+    <dl>
+      <div><dt>기간</dt><dd><time datetime="2026-12-11">2026년 12월 11일</time>부터 <time datetime="2027-01-31">2027년 1월 31일</time>까지</dd></div>
+      <div><dt>장소</dt><dd>서울 청계천</dd></div>
+    </dl>
+  </div>
+</dialog>
+
+<dialog class="modal" id="about" aria-labelledby="about-title">
+  <div class="modal-inner">
+    <div class="modal-top">
+      <h2 id="about-title">축제와 그림</h2>
+      <form method="dialog"><button class="action" value="close" autofocus>닫기</button></form>
+    </div>
+    <p>올해의 주제는 <strong>서울의 낭만, 빛의 교향곡</strong>이에요. 서울의 과거와 현재, 미래를 네 악장으로 들려줘요.</p>
+    <p class="theme-name" lang="en">Seoul's Romance: Symphony of Light</p>
+    <p>이 페이지의 풍경은 원경, 중경, 근경을 손으로 그린 SVG 일러스트예요. Nano Banana 3로 생성한 이미지는 쓰지 않았어요.</p>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  "use strict";
+
+  const query = new URLSearchParams(location.search);
+  const screenshot = query.get("screenshot") === "1";
+  const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+  const coarsePointer = matchMedia("(pointer: coarse)");
+  const root = document.documentElement;
+  const stage = document.getElementById("stage");
+  const pier = document.getElementById("passing-pier");
+  const header = document.getElementById("site-header");
+  const shots = Array.from(stage.querySelectorAll(".shot"), element => ({
+    element,
+    copy: element.querySelector(".copy"),
+    planes: Array.from(element.querySelectorAll(".plane"))
+  }));
+  const cuts = [
+    { start: .16, end: .23, material: "stone" },
+    { start: .39, end: .46, material: "steel" },
+    { start: .62, end: .69, material: "slate" },
+    { start: .85, end: .92, material: "sandstone" }
+  ];
+  const drift = [
+    { x: .92, y: .73, pointerX: .24, pointerY: .18 },
+    { x: 1.75, y: 1.43, pointerX: -.18, pointerY: -.16 },
+    { x: 2.65, y: 2.08, pointerX: -.52, pointerY: -.4 }
+  ];
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const ease = value => value * value * (3 - 2 * value);
+  const ramp = (value, from, to) => ease(clamp((value - from) / (to - from)));
+  const requested = query.has("p") && query.get("p").trim() !== "" ? Number(query.get("p")) : NaN;
+  const startProgress = Number.isFinite(requested) ? clamp(requested) : null;
+  let pinnedProgress = screenshot ? startProgress : null;
+  let pointerX = 0;
+  let pointerY = 0;
+  let pendingFrame = 0;
+
+  const reduced = () => query.get("reducedMotion") === "1" || motionPreference.matches;
+  const usePointer = () => !screenshot && !reduced() && finePointer.matches && !coarsePointer.matches;
+  const scrollRange = () => Math.max(0, document.scrollingElement.scrollHeight - document.scrollingElement.clientHeight);
+  const progress = () => pinnedProgress ?? clamp(window.scrollY / Math.max(1, scrollRange()));
+
+  function paintShot(shot, index, p, still, clip) {
+    const previous = cuts[index - 1];
+    const next = cuts[index];
+    const from = previous?.start ?? 0;
+    const to = next?.end ?? 1;
+    const local = clamp((p - from) / (to - from)) * 2 - 1;
+    const travel = index === 0 ? local + .45 : local;
+    const fadeIn = previous ? ramp(p, previous.end - .013, previous.end + .006) : 1;
+    const fadeOut = next ? 1 - ramp(p, next.start - .03, next.start + .009) : 1;
+    const opacity = still ? 1 : Math.min(fadeIn, fadeOut);
+    const coverDrop = index === 0 ? -1.65 * clamp(p / cuts[0].end) : 0;
+    shot.element.hidden = false;
+    shot.element.style.clipPath = clip;
+    shot.copy.hidden = opacity === 0;
+    shot.copy.inert = opacity < .98;
+    shot.copy.style.opacity = opacity;
+    shot.copy.style.transform = still ? "" : `translate3d(${-1.4 * local}cqw, ${coverDrop + .3 * local}cqh, 0)`;
+
+    shot.planes.forEach((plane, depth) => {
+      const speed = drift[depth];
+      const x = -speed.x * travel + pointerX * speed.pointerX;
+      const y = speed.y * travel + pointerY * speed.pointerY;
+      plane.style.transform = still ? "" : `translate3d(${x}%, ${y}%, 0)`;
+    });
+  }
+
+  function render(p = progress()) {
+    const still = reduced();
+    root.toggleAttribute("data-reduced", still);
+    header.hidden = p === 0;
+    header.inert = p === 0;
+
+    const index = cuts.findIndex(cut => p < (still ? (cut.start + cut.end) / 2 : cut.end));
+    const base = index < 0 ? shots.length - 1 : index;
+    const cut = cuts[base];
+    let first = base;
+    let second = -1;
+    let incomingClip = "";
+    pier.hidden = true;
+
+    if (!still && cut && p > cut.start) {
+      const width = stage.clientWidth;
+      const pierWidth = Math.max(52, Math.min(width * .10, 150));
+      const t = ramp(p, cut.start, cut.end);
+      const seam = width + pierWidth / 2 - (width + pierWidth) * t;
+      pier.style.width = `${pierWidth}px`;
+      pier.style.transform = `translate3d(${seam - pierWidth / 2}px, 0, 0)`;
+      pier.dataset.material = cut.material;
+      pier.hidden = false;
+
+      if (seam <= 0) {
+        first = base + 1;
+      } else if (seam < width) {
+        second = base + 1;
+        incomingClip = `inset(0 0 0 calc(50% - ${width / 2}px + ${seam}px))`;
+      }
+    }
+
+    shots.forEach((shot, i) => {
+      if (i === first || i === second) {
+        paintShot(shot, i, p, still, i === second ? incomingClip : "");
+        return;
+      }
+      if (!shot.element.hidden) {
+        shot.element.hidden = true;
+        shot.element.style.clipPath = "";
+        shot.planes.forEach(plane => { plane.style.transform = ""; });
+      }
+    });
+  }
+
+  function schedule() {
+    if (pendingFrame) return;
+    pendingFrame = requestAnimationFrame(() => {
+      pendingFrame = 0;
+      render();
+    });
+  }
+
+  function centerPointer() {
+    pointerX = 0;
+    pointerY = 0;
+    schedule();
+  }
+
+  root.setAttribute("data-stage-ready", "");
+  if (startProgress !== null) window.scrollTo(0, startProgress * scrollRange());
+  render(startProgress ?? progress());
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+  window.visualViewport?.addEventListener("resize", schedule, { passive: true });
+  window.addEventListener("pointermove", event => {
+    if (!usePointer() || event.pointerType === "touch" || document.querySelector("dialog[open]")) return;
+    pointerX = clamp(event.clientX / Math.max(1, stage.clientWidth)) * 2 - 1;
+    pointerY = clamp(event.clientY / Math.max(1, stage.clientHeight)) * 2 - 1;
+    schedule();
+  }, { passive: true });
+  root.addEventListener("pointerleave", centerPointer);
+  window.addEventListener("blur", centerPointer);
+  [motionPreference, finePointer, coarsePointer].forEach(preference => {
+    preference.addEventListener("change", centerPointer);
+  });
+
+  header.querySelector(".wordmark").addEventListener("click", event => {
+    event.preventDefault();
+    pinnedProgress = null;
+    window.scrollTo(0, 0);
+    render(0);
+  });
+
+  document.querySelectorAll("[data-dialog]").forEach(button => {
+    button.addEventListener("click", () => {
+      centerPointer();
+      const dialog = document.getElementById(button.dataset.dialog);
+      if (!dialog.open) dialog.showModal();
+    });
+  });
+
+  if (screenshot) {
+    const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
+    const collectText = () => Array.from(document.querySelectorAll("[data-qa]")).flatMap(element => {
+      if (element.closest("[hidden], [inert]")) return [];
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const bounds = range.getBoundingClientRect();
+      if (!bounds.width || !bounds.height || bounds.right <= 0 || bounds.bottom <= 0 ||
+          bounds.left >= stage.clientWidth || bounds.top >= stage.clientHeight) return [];
+      const style = getComputedStyle(element);
+      return [{
+        label: element.textContent.trim().replace(/\s+/g, " "),
+        color: style.color,
+        fontSize: parseFloat(style.fontSize),
+        fontWeight: parseInt(style.fontWeight, 10),
+        x0: Math.max(0, bounds.left),
+        y0: Math.max(0, bounds.top),
+        x1: Math.min(stage.clientWidth, bounds.right),
+        y1: Math.min(stage.clientHeight, bounds.bottom)
+      }];
+    });
+
+    (async () => {
+      await document.fonts.ready;
+      if (pinnedProgress !== null) window.scrollTo(0, pinnedProgress * scrollRange());
+      render();
+      await nextFrame();
+      await nextFrame();
+      window.__QA_TEXT_BOXES__ = collectText();
+      document.body.id = "screenshot-ready";
+    })();
+  }
+})();
+</script>
+</body>
+</html>

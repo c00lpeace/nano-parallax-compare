@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1822">
+<title>해가 지는 도시, 로스산토스</title>
+<!--
+Image provenance: Codex image_gen raster generations with VM chroma-key transparency, NOT Nano Banana 3 generations, and NOT actual game screenshots.
+The scene plates were generated opaque. The mid and near subjects were generated on solid magenta and keyed on the VM with Python using a distance threshold, alpha erosion, and magenta spill suppression. The character artwork was generated on solid magenta with the same intended VM keying workflow. It depicts AI-generated protagonist-style figures in the style of GTA5's Michael, Franklin and Trevor, NOT the real game characters, NOT the real actors, and NOT game screenshots.
+
+Asset audit: All 18 scene, mid and near PNGs were verified as 1672x941. The plates use RGB and the cutouts use RGBA.
+Character layers present: layers/char-01.png through char-06.png (VM chroma-keyed transparent PNGs, 1672x941, verified by eye as composites over their scenes). The character plane sits between z-mid and z-near.
+
+Cover geometry: At 1440x900 the headline line box spans roughly y=83 to 196, and at 1366x768 it spans y=71 to 167. The full title fits in the central amber pocket at both sizes. Source alpha sampling at the opening pose found palm coverage limited to the outer upper-left margin of the title pocket. The bottom-anchored guardrail begins near y=660 and y=563 respectively. It paints in front of the title plane but cannot physically touch the sky-set lettering at the requested scale and anchoring.
+
+Copy pocket check: The six composites were inspected using the local PNGs. At 1366x768, projected desktop copy envelopes at the start, middle and end of each chapter keep the last line above the dark skyline, ridge or foreground boundary, in the upper sky. The brighter blue sky at Vespucci needs the one feathered elliptical contrast veil. No rectangular copy scrim exists. These checks used the source pixels and layout geometry. Final browser capture and pixel-contrast certification were unavailable before the HTML was saved.
+
+Transitions: Downtown to Vinewood, Vespucci to Sandy Shores, and Mount Chiliad to Downtown at night use diagonal wipes. Vinewood to Vespucci uses a boardwalk post and Sandy Shores to Mount Chiliad uses a cable-car sill. The two physical props are transparent CSS layers with opaque 30 percent cores. Each reveal seam travels behind the core.
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+    background: #1b1822;
+    color: #f5eddf;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  html:has(dialog[open]) { overflow: hidden; }
+  body, h1, h2, p { margin: 0; }
+  button, a { font: inherit; }
+  button { cursor: pointer; }
+  [hidden] { display: none !important; }
+
+  :focus-visible {
+    outline: 2px solid #f1ad79;
+    outline-offset: 5px;
+  }
+
+  .track {
+    height: 760vh;
+    height: 760svh;
+  }
+
+  .stage {
+    position: fixed;
+    inset: 0;
+    isolation: isolate;
+    overflow: hidden;
+    background: #1b1822;
+  }
+
+  .shot {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    visibility: hidden;
+    background: var(--matte, #252334);
+    contain: layout paint;
+  }
+
+  .shot[data-live] { visibility: visible; }
+  .shot[data-incoming] { will-change: clip-path; }
+
+  .frame {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--frame-width, max(109vw, 193.778vh));
+    aspect-ratio: 16 / 9;
+    transform: translate(-50%, -50%);
+  }
+
+  .plane {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-origin: 0 0;
+    object-fit: fill;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .plane[data-failed], .character:not([data-ready]) { visibility: hidden; }
+  .shot[data-live] .plane[data-ready] { will-change: transform; }
+  .plate { z-index: 0; }
+
+  .copy-field {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    width: var(--view-width, 100vw);
+    height: var(--view-height, 100vh);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .mid {
+    z-index: 2;
+    mask-image: linear-gradient(to right, transparent 0%, #221b25 13%, #221b25 87%, transparent 100%);
+  }
+
+  .character { z-index: 3; }
+  .near { z-index: 4; }
+  .finale .near { clip-path: inset(0 0 23% 0); }
+  .chiliad .character { clip-path: inset(0 0 .7% 0); }
+
+  .copy {
+    position: absolute;
+    top: var(--copy-top);
+    left: var(--copy-left);
+    right: var(--copy-right);
+    isolation: isolate;
+    transform: translateY(var(--copy-shift, 0px));
+    color: var(--ink);
+    background: transparent;
+    text-shadow: none;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .copy h1, .copy h2 {
+    font-weight: 900;
+    letter-spacing: -.065em;
+    line-height: 1.065;
+  }
+
+  .copy h2 { font-size: clamp(2rem, min(4.1vw, 6.6svh), 6rem); }
+
+  .copy p {
+    margin-block-start: clamp(.625rem, 1.3svh, 1.25rem);
+    max-width: 33em;
+    font-size: clamp(1rem, min(1.28vw, 2.05svh), 1.5rem);
+    font-weight: 600;
+    line-height: 1.55;
+    letter-spacing: -.021em;
+    text-wrap: pretty;
+  }
+
+  .cover {
+    --matte: #cf8055;
+    --ink: #21131b;
+    --copy-top: 9.2%;
+    --copy-left: 5%;
+    --copy-right: 5%;
+  }
+
+  .cover .copy { text-align: center; }
+  .cover h1 {
+    font-size: clamp(2.2rem, min(8.45vw, 12.15svh), 10rem);
+    line-height: 1.035;
+    letter-spacing: -.073em;
+  }
+  .cover-line { display: inline-block; }
+  .cover .copy p { max-width: 58em; margin-inline: auto; }
+
+  .vinewood {
+    --matte: #bb7497;
+    --ink: #280e27;
+    --copy-top: 18%;
+    --copy-left: 9%;
+    --copy-right: 41%;
+  }
+
+  .beach {
+    --matte: #496997;
+    --ink: #fff1e3;
+    --copy-top: 13.7%;
+    --copy-left: 26%;
+    --copy-right: 25%;
+  }
+
+  .beach .copy { text-align: right; }
+  .beach .copy p { margin-inline-start: auto; }
+
+  .beach .copy::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -96% -39%;
+    background: radial-gradient(closest-side,
+      rgb(13 24 52 / .61) 0%,
+      rgb(13 24 52 / .53) 43%,
+      rgb(13 24 52 / .32) 70%,
+      rgb(13 24 52 / 0) 100%);
+    pointer-events: none;
+  }
+
+  .sandy {
+    --matte: #9bbce3;
+    --ink: #122134;
+    --copy-top: 18.7%;
+    --copy-left: 25%;
+    --copy-right: 26%;
+  }
+
+  .chiliad {
+    --matte: #a1a9c1;
+    --ink: #182333;
+    --copy-top: 18.7%;
+    --copy-left: 24%;
+    --copy-right: 15%;
+  }
+
+  .chiliad .copy { text-align: center; }
+  .chiliad .copy p { margin-inline: auto; }
+
+  .finale {
+    --matte: #1c1e42;
+    --ink: #f5eddf;
+    --copy-top: 13.5%;
+    --copy-left: 44%;
+    --copy-right: 12%;
+  }
+
+  .finale:has(.character[data-ready]) {
+    --copy-top: 11.5%;
+    --copy-left: 6%;
+    --copy-right: 72%;
+  }
+
+  .finale:has(.character[data-ready]) h2 {
+    font-size: clamp(1.8rem, min(2.95vw, 5.4svh), 4.25rem);
+  }
+
+  .z-wipe {
+    position: absolute;
+    z-index: 8;
+    inset: 0;
+    pointer-events: none;
+    background: transparent;
+    will-change: transform;
+  }
+
+  .z-wipe::before {
+    content: "";
+    position: absolute;
+  }
+
+  .z-wipe[data-prop="post"]::before {
+    inset: 0 35%;
+    background: linear-gradient(90deg,
+      #1b1a20 0%, #392b2a 4%, #594136 7%, #41312e 11%,
+      #553b30 30%, #3a2c2b 55%, #2b2427 83%, #15161c 100%);
+    box-shadow: inset 5px 0 #735243, inset -4px 0 #19191f;
+  }
+
+  .z-wipe[data-prop="sill"]::before {
+    inset: 35% 0;
+    background: linear-gradient(180deg,
+      #221b23 0%, #563d38 4%, #946553 8%, #684940 11%,
+      #453339 19%, #35282e 71%, #292229 92%, #17171f 100%);
+    box-shadow: inset 0 3px #a9785b, inset 0 -5px #1d1a23;
+  }
+
+  .chrome {
+    position: fixed;
+    z-index: 10;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: max(1.15rem, env(safe-area-inset-top)) max(4vw, env(safe-area-inset-right))
+      0 max(4vw, env(safe-area-inset-left));
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .chrome[data-visible] { opacity: 1; visibility: visible; }
+  .chrome-actions { display: flex; gap: .45rem; }
+
+  .control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: .55rem .82rem;
+    border: 1px solid #716467;
+    border-radius: .24rem;
+    background: #211e28;
+    color: #f5eddf;
+    font-size: .875rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .chrome[data-visible] .control { pointer-events: auto; }
+  .control:hover { background: #39303b; }
+  .wordmark { font-weight: 900; letter-spacing: -.045em; }
+
+  dialog {
+    width: min(31rem, calc(100% - 2rem));
+    max-height: min(85vh, 44rem);
+    margin: auto;
+    padding: clamp(1.2rem, 4vw, 2.15rem);
+    overflow: auto;
+    border: 1px solid #716467;
+    border-radius: .55rem;
+    background: #211e28;
+    color: #f5eddf;
+  }
+
+  dialog::backdrop { background: rgb(21 18 27 / .77); }
+
+  .dialog-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-end: 1.4rem;
+  }
+
+  .dialog-top h2 {
+    font-size: clamp(1.35rem, 4.5vw, 1.9rem);
+    letter-spacing: -.05em;
+    line-height: 1.2;
+  }
+
+  dialog p {
+    line-height: 1.65;
+    color: #eee0d5;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  dialog p + p { margin-block-start: .8rem; }
+
+  .scene-list { margin: 0; padding: 0; list-style: none; }
+  .scene-list li { border-block-start: 1px solid #544853; }
+  .scene-list li:last-child { border-block-end: 1px solid #544853; }
+
+  .scene-list button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    min-height: 48px;
+    padding: .7rem .55rem;
+    border: 0;
+    background: transparent;
+    color: #f5eddf;
+    text-align: start;
+  }
+
+  .scene-list button:hover { background: #352c39; }
+  .scene-list button[aria-current="location"] { color: #ffc590; font-weight: 750; }
+
+  .scene-list button::after {
+    content: "";
+    flex: 0 0 .44rem;
+    width: .44rem;
+    height: .44rem;
+    margin-inline-end: .15rem;
+    border-block-start: 1px solid currentColor;
+    border-inline-end: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  #stage-loader {
+    position: absolute;
+    z-index: 9;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #1b1822;
+    color: #f5eddf;
+    font-size: .9rem;
+  }
+
+  @media (max-aspect-ratio: 5/4) {
+    .copy h2, .finale:has(.character[data-ready]) h2 {
+      font-size: clamp(1.95rem, 7.4vw, 4rem);
+    }
+
+    .copy p { max-width: 29em; font-size: clamp(1rem, 3.8vw, 1.25rem); }
+    .cover { --copy-top: 14%; --copy-left: 6%; --copy-right: 6%; }
+    .cover h1 { font-size: clamp(2.75rem, 11vw, 6.25rem); }
+    .cover-line { display: block; }
+    .cover .copy p { max-width: 24em; }
+
+    .vinewood { --copy-top: 20%; --copy-left: 7%; --copy-right: 9%; }
+    .beach { --copy-top: 14%; --copy-left: 9%; --copy-right: 10%; }
+    .sandy { --copy-top: 22%; --copy-left: 11%; --copy-right: 8%; }
+    .chiliad { --copy-top: 20%; --copy-left: 8%; --copy-right: 8%; }
+    .finale { --copy-top: 14%; --copy-left: 9%; --copy-right: 8%; }
+    .finale:has(.character[data-ready]) { --copy-top: 13%; --copy-left: 7%; --copy-right: 7%; }
+    .chrome { padding-inline: max(4vw, env(safe-area-inset-left)) max(4vw, env(safe-area-inset-right)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<main class="stage" aria-label="해가 지는 도시, 로스산토스">
+  <section class="shot cover" id="cover" aria-labelledby="cover-title" data-live>
+    <div class="frame">
+      <img class="plane plate" src="layers/scene-01-scene.png" width="1672" height="941" alt="" fetchpriority="high">
+      <div class="copy-field">
+        <div class="copy">
+          <h1 id="cover-title" tabindex="-1"><span class="cover-line">해가 지는 도시,</span> <span class="cover-line">로스산토스</span></h1>
+          <p>산 안드레아스의 도시 로스산토스에 해가 기울어요. 젖은 도로엔 태평양의 마지막 볕이 번져요.</p>
+        </div>
+      </div>
+      <img class="plane mid" src="layers/scene-01-mid.png" width="1672" height="941" alt="">
+      <img class="plane character" data-src="layers/char-01.png" width="1672" height="941" alt="">
+      <img class="plane near" src="layers/scene-01-near.png" width="1672" height="941" alt="">
+    </div>
+  </section>
+
+  <section class="shot vinewood" aria-labelledby="vinewood-title" aria-hidden="true">
+    <div class="frame">
+      <img class="plane plate" data-src="layers/scene-02-scene.png" width="1672" height="941" alt="">
+      <div class="copy-field">
+        <div class="copy">
+          <h2 id="vinewood-title" tabindex="-1">바인우드 언덕에 남은 분홍빛</h2>
+          <p>커다란 흰 글자 아래로 흙길이 굽어요. 그 너머 도시는 어느새 보랏빛이에요.</p>
+        </div>
+      </div>
+      <img class="plane mid" data-src="layers/scene-02-mid.png" width="1672" height="941" alt="">
+      <img class="plane character" data-src="layers/char-02.png" width="1672" height="941" alt="">
+      <img class="plane near" data-src="layers/scene-02-near.png" width="1672" height="941" alt="">
+    </div>
+  </section>
+
+  <section class="shot beach" aria-labelledby="beach-title" aria-hidden="true">
+    <div class="frame">
+      <img class="plane plate" data-src="layers/scene-03-scene.png" width="1672" height="941" alt="">
+      <div class="copy-field">
+        <div class="copy">
+          <h2 id="beach-title" tabindex="-1">베스푸치 해변에 켜진 불빛</h2>
+          <p>바닷가를 걷다 보면 보드 위로 네온이 길게 번져요. 서핑 가게 맞은편으로 밤바다가 열려요.</p>
+        </div>
+      </div>
+      <img class="plane mid" data-src="layers/scene-03-mid.png" width="1672" height="941" alt="">
+      <img class="plane character" data-src="layers/char-03.png" width="1672" height="941" alt="">
+      <img class="plane near" data-src="layers/scene-03-near.png" width="1672" height="941" alt="">
+    </div>
+  </section>
+
+  <section class="shot sandy" aria-labelledby="sandy-title" aria-hidden="true">
+    <div class="frame">
+      <img class="plane plate" data-src="layers/scene-04-scene.png" width="1672" height="941" alt="">
+      <div class="copy-field">
+        <div class="copy">
+          <h2 id="sandy-title" tabindex="-1">먼지 끝의 샌디 쇼어스</h2>
+          <p>볕에 바랜 픽업트럭 옆으로 아스팔트가 갈라져 있어요. 길 너머로 앨러모호와 메마른 산이 보여요.</p>
+        </div>
+      </div>
+      <img class="plane mid" data-src="layers/scene-04-mid.png" width="1672" height="941" alt="">
+      <img class="plane character" data-src="layers/char-04.png" width="1672" height="941" alt="">
+      <img class="plane near" data-src="layers/scene-04-near.png" width="1672" height="941" alt="">
+    </div>
+  </section>
+
+  <section class="shot chiliad" aria-labelledby="chiliad-title" aria-hidden="true">
+    <div class="frame">
+      <img class="plane plate" data-src="layers/scene-05-scene.png" width="1672" height="941" alt="">
+      <div class="copy-field">
+        <div class="copy">
+          <h2 id="chiliad-title" tabindex="-1">칠리아드산 창밖으로 번지는 새벽</h2>
+          <p>케이블카 창 아래로 구름이 골짜기를 메워요. 겹겹이 포개진 능선 위로 복숭아빛이 올라와요.</p>
+        </div>
+      </div>
+      <img class="plane mid" data-src="layers/scene-05-mid.png" width="1672" height="941" alt="">
+      <img class="plane character" data-src="layers/char-05.png" width="1672" height="941" alt="">
+      <img class="plane near" data-src="layers/scene-05-near.png" width="1672" height="941" alt="">
+    </div>
+  </section>
+
+  <section class="shot finale" aria-labelledby="finale-title" aria-hidden="true">
+    <div class="frame">
+      <img class="plane plate" data-src="layers/scene-06-scene.png" width="1672" height="941" alt="">
+      <div class="copy-field">
+        <div class="copy">
+          <h2 id="finale-title" tabindex="-1">밤이 더 환한 로스산토스</h2>
+          <p>젖은 대로에 붉은 후미등이 번져요. 고개를 들면 빌딩마다 불이 켜져 있어요.</p>
+        </div>
+      </div>
+      <img class="plane mid" data-src="layers/scene-06-mid.png" width="1672" height="941" alt="">
+      <img class="plane character" data-src="layers/char-06.png" width="1672" height="941" alt="">
+      <img class="plane near" data-src="layers/scene-06-near.png" width="1672" height="941" alt="">
+    </div>
+  </section>
+
+  <div class="z-wipe" aria-hidden="true" hidden></div>
+  <div id="stage-loader" role="status" hidden>장면을 불러오는 중</div>
+</main>
+
+<div class="track" aria-hidden="true"></div>
+
+<header class="chrome" inert>
+  <a href="#cover" class="control wordmark" aria-label="로스산토스 표지로 돌아가기">로스산토스</a>
+  <div class="chrome-actions">
+    <button class="control" type="button" data-dialog="scenes" aria-haspopup="dialog">장면</button>
+    <button class="control" type="button" data-dialog="about" aria-haspopup="dialog">작품 소개</button>
+  </div>
+</header>
+
+<dialog id="scenes" aria-labelledby="scenes-title">
+  <div class="dialog-top">
+    <h2 id="scenes-title">장면</h2>
+    <form method="dialog"><button class="control" type="submit">닫기</button></form>
+  </div>
+  <ul class="scene-list">
+    <li><button type="button" data-jump="0">로스산토스 전망대</button></li>
+    <li><button type="button" data-jump="1">바인우드 언덕</button></li>
+    <li><button type="button" data-jump="2">베스푸치 해변</button></li>
+    <li><button type="button" data-jump="3">샌디 쇼어스</button></li>
+    <li><button type="button" data-jump="4">칠리아드산</button></li>
+    <li><button type="button" data-jump="5">로스산토스의 밤</button></li>
+  </ul>
+</dialog>
+
+<dialog id="about" aria-labelledby="about-title">
+  <div class="dialog-top">
+    <h2 id="about-title">작품 소개</h2>
+    <form method="dialog"><button class="control" type="submit">닫기</button></form>
+  </div>
+  <p>Grand Theft Auto V의 배경인 산 안드레아스에서 로스산토스와 그 주변을 담은 이미지 연작이에요.</p>
+  <p>Codex의 image_gen으로 만든 래스터 이미지예요. 배경은 불투명하게 생성했고, 중경과 전경은 단색 마젠타 배경으로 생성한 뒤 VM에서 Python 크로마 키의 색상 거리 임계값, 알파 침식, 마젠타 번짐 억제로 투명하게 처리했어요. Nano Banana 3로 생성한 이미지나 실제 게임 스크린샷은 아니에요.</p>
+  <p>인물 원본도 Codex의 image_gen으로 단색 마젠타 배경 위에 생성했어요. GTA5의 마이클, 프랭클린, 트레버를 연상시키는 AI 주인공풍 인물로, 실제 게임 캐릭터나 실제 배우가 아니며 실제 게임 스크린샷도 아니에요. 이 페이지에는 VM 크로마 키로 처리한 인물 PNG가 준비된 경우에 표시돼요.</p>
+</dialog>
+
+<script>
+(() => {
+  "use strict";
+
+  const stage = document.querySelector(".stage");
+  const track = document.querySelector(".track");
+  const chrome = document.querySelector(".chrome");
+  const wipe = document.querySelector(".z-wipe");
+  const loader = document.getElementById("stage-loader");
+  const scenesDialog = document.getElementById("scenes");
+  const sceneButtons = [...scenesDialog.querySelectorAll("[data-jump]")];
+  const query = new URLSearchParams(location.search);
+  const screenshot = query.get("screenshot") === "1";
+  const systemMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const finePointer = matchMedia("(pointer: fine) and (hover: hover)");
+  const ratio = 16 / 9;
+
+  const seams = [
+    { start: .125, end: .186, prop: "diagonal" },
+    { start: .298, end: .359, prop: "post" },
+    { start: .471, end: .532, prop: "diagonal" },
+    { start: .644, end: .705, prop: "sill" },
+    { start: .817, end: .878, prop: "diagonal" }
+  ];
+
+  const framing = [
+    { mobileAim: .49, midAim: .50, midScale: .72, nearSide: -1, nearTop: .002, personAim: .50, personScale: .68, crown: .025, soles: .970 },
+    { mobileAim: .33, midAim: .57, midScale: .72, nearSide:  1, nearTop: .017, personAim: .73, personScale: .65, crown: .020, soles: .996 },
+    { mobileAim: .62, midAim: .53, midScale: .72, nearSide:  1, nearTop: .017, personAim: .25, personScale: .65, crown: .020, soles: .985 },
+    { mobileAim: .52, midAim: .52, midScale: .70, nearSide: -1, nearTop: .023, personAim: .76, personScale: .65, crown: .020, soles: .987 },
+    { mobileAim: .57, midAim: .54, midScale: .72, nearSide: -1, nearTop: .025, personAim: .56, personScale: 1.7, crown: .340, soles: .993 },
+    { mobileAim: .53, midAim: .50, midScale: .72, nearSide:  1, nearTop: .076, personAim: .60, personScale: .72, crown: .025, soles: .984 }
+  ];
+
+  const shots = [...stage.querySelectorAll(".shot")].map((element, index) => ({
+    element,
+    index,
+    ...framing[index],
+    enter: seams[index - 1]?.start ?? 0,
+    exit: seams[index]?.end ?? 1,
+    copy: element.querySelector(".copy"),
+    heading: element.querySelector("h1, h2"),
+    planes: [...element.querySelectorAll(".plane")]
+  }));
+
+  const loads = new WeakMap();
+  const pointer = { x: 0, y: 0 };
+  const qa = { progress: 0, activeSceneIndex: 0, activeLayerCount: 0 };
+  window.__qa = qa;
+
+  let viewport;
+  let frameRequest = 0;
+  let activeShots = [shots[0]];
+  let pinnedProgress = null;
+  let pinnedTop = 0;
+
+  const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+  const smooth = (value) => value * value * (3 - 2 * value);
+  const reduced = () => query.get("reducedMotion") === "1" || systemMotion.matches;
+  const pointerEnabled = () => !screenshot && !reduced() && finePointer.matches;
+  const scrollRange = () => Math.max(0, track.offsetHeight - stage.clientHeight);
+
+  function requestRender() {
+    if (!frameRequest) frameRequest = requestAnimationFrame(render);
+  }
+
+  function loadPlane(img) {
+    if (loads.has(img)) return loads.get(img);
+
+    const task = new Promise((resolve) => {
+      const settle = () => {
+        img.removeEventListener("load", settle);
+        img.removeEventListener("error", settle);
+        const ready = img.complete && img.naturalWidth > 0;
+        img.toggleAttribute("data-ready", ready);
+        img.toggleAttribute("data-failed", !ready);
+        requestRender();
+        resolve(ready);
+      };
+
+      img.addEventListener("load", settle);
+      img.addEventListener("error", settle);
+      if (!img.hasAttribute("src")) img.src = img.dataset.src;
+      if (img.complete) settle();
+    });
+
+    loads.set(img, task);
+    return task;
+  }
+
+  function loadShot(shot) {
+    return Promise.all(shot.planes.map(loadPlane));
+  }
+
+  async function warmShots() {
+    const next = qa.activeSceneIndex;
+    const order = [...shots.slice(next), ...shots.slice(0, next)];
+    for (const shot of order) {
+      await loadShot(shot);
+      await Promise.allSettled(shot.planes
+        .filter((img) => img.hasAttribute("data-ready") && img.decode)
+        .map((img) => img.decode()));
+    }
+  }
+
+  function measure() {
+    const width = stage.clientWidth;
+    const height = stage.clientHeight;
+    const frameWidth = 1.09 * Math.max(width, height * ratio);
+    const frameHeight = frameWidth / ratio;
+
+    viewport = {
+      width,
+      height,
+      frameWidth,
+      frameHeight,
+      left: (width - frameWidth) / 2,
+      top: (height - frameHeight) / 2,
+      compact: width / height <= 1.25
+    };
+
+    stage.style.setProperty("--frame-width", `${frameWidth}px`);
+    stage.style.setProperty("--view-width", `${width}px`);
+    stage.style.setProperty("--view-height", `${height}px`);
+
+    if (pinnedProgress !== null) {
+      pinnedTop = Math.round(pinnedProgress * scrollRange());
+      window.scrollTo(0, pinnedTop);
+    }
+
+    requestRender();
+  }
+
+  function phaseAt(progress, still) {
+    for (let index = 0; index < seams.length; index++) {
+      const seam = seams[index];
+
+      if (still) {
+        if (progress < (seam.start + seam.end) / 2) return { index };
+      } else {
+        if (progress <= seam.start) return { index };
+        if (progress < seam.end) {
+          return { index, seam, travel: (progress - seam.start) / (seam.end - seam.start) };
+        }
+      }
+    }
+    return { index: shots.length - 1 };
+  }
+
+  function wipeClip(phase) {
+    if (!phase.seam) {
+      wipe.hidden = true;
+      return "none";
+    }
+
+    const travel = smooth(phase.travel);
+    const prop = phase.seam.prop;
+
+    if (prop === "diagonal") {
+      wipe.hidden = true;
+      const edge = 104 - 128 * travel;
+      return `polygon(${edge}% 0, 145% 0, 145% 100%, ${edge + 22}% 100%)`;
+    }
+
+    wipe.hidden = false;
+    wipe.dataset.prop = prop;
+
+    // The opaque core extends 15% on either side of this moving seam.
+    // The portion of the incoming plate already passed by the prop is fully visible.
+    const center = 1.15 - 1.30 * travel;
+    const seam = clamp(center) * 100;
+    const shift = (center - .5) * 100;
+
+    if (prop === "post") {
+      wipe.style.transform = `translate3d(${shift}%, 0, 0)`;
+      return `inset(0 0 0 ${seam}%)`;
+    }
+
+    wipe.style.transform = `translate3d(0, ${shift}%, 0)`;
+    return `inset(${seam}% 0 0 0)`;
+  }
+
+  function move(img, left, top, scale) {
+    img.style.transform = `translate3d(${left - viewport.left}px, ${top - viewport.top}px, 0) scale(${scale})`;
+  }
+
+  function paintShot(shot, progress, still) {
+    const { width, height, frameWidth, frameHeight, compact } = viewport;
+    const q = still ? 0 : clamp((progress - shot.enter) / (shot.exit - shot.enter));
+    const px = pointerEnabled() ? pointer.x : 0;
+    const py = pointerEnabled() ? pointer.y : 0;
+    const [plate, mid, character, near] = shot.planes;
+
+    const cameraScale = 1 + .15 * q;
+    const aim = compact ? shot.mobileAim : .5;
+    const plateWidth = frameWidth * cameraScale;
+    const plateHeight = frameHeight * cameraScale;
+    const plateLeft = clamp(
+      width / 2 - plateWidth * aim + width * (.015 * q + .009 * px),
+      width - plateWidth, 0
+    );
+    const plateTop = clamp(
+      (height - plateHeight) / 2 + height * (-.03 * q + .006 * py),
+      height - plateHeight, 0
+    );
+    move(plate, plateLeft, plateTop, cameraScale);
+
+    const midScale = shot.midScale + .014 * q * height / frameHeight;
+    const midPan = shot.index === 5 ? -.015 : -.054;
+    const midLeft = width * (shot.midAim + midPan * q - .006 * px) - frameWidth * midScale / 2;
+    move(mid, midLeft, height - frameHeight * midScale, midScale);
+
+    // Translate the figure's upper silhouette around its ground contact.
+    // The added height supplies up to 7.6vh of travel at the crown and zero at the soles.
+    const personSpan = shot.soles - shot.crown;
+    const portraitScale = compact ? (shot.index === 0 || shot.index === 5 ? .67 : .87) : 1;
+    const personRise = height * (.076 * q - .004 * py);
+    const personScale = shot.personScale * portraitScale + personRise / (frameHeight * personSpan);
+    const personAim = compact ? .5 + (shot.personAim - .5) * .56 : shot.personAim;
+    const personLeft = width * (personAim - .012 * q - .009 * px) - frameWidth * personScale / 2;
+    const personTop = height - frameHeight * personScale * shot.soles;
+    move(character, personLeft, personTop, personScale);
+
+    const nearScale = .90;
+    const nearWidth = frameWidth * nearScale;
+    const side = shot.nearSide;
+    let dock;
+
+    if (compact) {
+      dock = side < 0 ? -nearWidth * .15 : width - nearWidth * .85;
+    } else {
+      const centered = (width - nearWidth) / 2;
+      dock = side < 0 ? Math.min(0, centered) : Math.max(width - nearWidth, centered);
+    }
+
+    const tuck = width * (.008 + .052 * q);
+    const nearLeft = side < 0
+      ? Math.min(dock, dock - tuck - width * .012 * px)
+      : Math.max(dock, dock + tuck - width * .012 * px);
+    const nearTop = -height * (shot.nearTop + .080 * q + .009 * py);
+    move(near, nearLeft, Math.min(0, nearTop), nearScale);
+
+    if (shot.index === 4) {
+      const blur = still ? 0 : 5.5 * (1 - smooth(clamp(q / .44)));
+      near.style.filter = blur > .25 ? `blur(${blur.toFixed(2)}px)` : "none";
+    }
+
+    shot.copy.style.setProperty("--copy-shift", `${-(compact ? 27 : 40) * q}px`);
+    if (shot.index === 0) {
+      shot.copy.style.opacity = 1 - smooth(clamp((q - .28) / .61));
+    }
+  }
+
+  function textBoxes() {
+    const boxes = [];
+    const nodes = [
+      ...activeShots.flatMap((shot) => [...shot.copy.querySelectorAll("h1, h2, p")]),
+      ...chrome.querySelectorAll(".control")
+    ];
+
+    for (const node of nodes) {
+      const style = getComputedStyle(node);
+      if (style.visibility !== "visible" || node.closest(".copy")?.style.opacity === "0") continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const rect = range.getBoundingClientRect();
+      if (!rect.width || !rect.height) continue;
+
+      boxes.push({
+        label: node.textContent.trim().replace(/\s+/g, " "),
+        color: style.color,
+        fontSize: parseFloat(style.fontSize),
+        fontWeight: parseFloat(style.fontWeight),
+        x0: rect.left,
+        y0: rect.top,
+        x1: rect.right,
+        y1: rect.bottom
+      });
+    }
+    return boxes;
+  }
+
+  function render() {
+    frameRequest = 0;
+    const progress = pinnedProgress ?? clamp(window.scrollY / (scrollRange() || 1));
+    const still = reduced();
+    const phase = phaseAt(progress, still);
+    const incoming = phase.seam ? shots[phase.index + 1] : null;
+    const dominant = incoming && phase.travel >= .5 ? incoming.index : phase.index;
+    const clip = wipeClip(phase);
+    activeShots = incoming ? [shots[phase.index], incoming] : [shots[phase.index]];
+
+    // Maximum of eight active large images: four planes per shot, two shots during a wipe.
+    // Dormant shots are hidden and lose their CSS will-change hints and optical filters.
+    for (const shot of shots) {
+      const live = activeShots.includes(shot);
+      shot.element.style.clipPath = shot === incoming ? clip : "none";
+      shot.element.toggleAttribute("data-incoming", shot === incoming);
+      shot.element.toggleAttribute("data-live", live);
+      shot.element.setAttribute("aria-hidden", String(shot.index !== dominant));
+
+      if (live) {
+        loadShot(shot);
+        paintShot(shot, progress, still);
+      } else if (shot.index === 4) {
+        shot.planes[3].style.filter = "none";
+      }
+    }
+
+    chrome.toggleAttribute("data-visible", progress > 0);
+    chrome.inert = progress === 0;
+
+    sceneButtons.forEach((button, index) => {
+      if (index === dominant) button.setAttribute("aria-current", "location");
+      else button.removeAttribute("aria-current");
+    });
+
+    qa.progress = progress;
+    qa.activeSceneIndex = dominant;
+    qa.activeLayerCount = activeShots.reduce((count, shot) => count + shot.planes
+      .filter((img) => img.complete && img.naturalWidth > 0).length, 0);
+
+    if (screenshot && document.body.id === "screenshot-ready") {
+      window.__QA_TEXT_BOXES__ = textBoxes();
+    }
+  }
+
+  function seek(progress) {
+    pinnedProgress = progress;
+    pinnedTop = Math.round(progress * scrollRange());
+    window.scrollTo(0, pinnedTop);
+    requestRender();
+  }
+
+  async function jumpTo(index) {
+    const shot = shots[index];
+    const lastWipe = seams[index - 1];
+    const nextWipe = seams[index];
+    const destination = index === 0 ? 0 : (lastWipe.end + (nextWipe?.start ?? 1)) / 2;
+
+    await withTimeout(loadShot(shot), 1200);
+    if (scenesDialog.open) scenesDialog.close();
+    seek(destination);
+    requestAnimationFrame(() => shot.heading.focus({ preventScroll: true }));
+  }
+
+  function resetPointer() {
+    pointer.x = 0;
+    pointer.y = 0;
+    requestRender();
+  }
+
+  function withTimeout(task, milliseconds) {
+    let timer;
+    return Promise.race([
+      task,
+      new Promise((resolve) => { timer = setTimeout(resolve, milliseconds); })
+    ]).finally(() => clearTimeout(timer));
+  }
+
+  chrome.querySelector(".wordmark").addEventListener("click", (event) => {
+    event.preventDefault();
+    jumpTo(0);
+  });
+
+  chrome.querySelectorAll("[data-dialog]").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.getElementById(button.dataset.dialog).showModal();
+      resetPointer();
+    });
+  });
+
+  sceneButtons.forEach((button) => {
+    button.addEventListener("click", () => jumpTo(Number(button.dataset.jump)));
+  });
+
+  window.addEventListener("scroll", () => {
+    if (pinnedProgress !== null && Math.abs(window.scrollY - pinnedTop) > 1) {
+      pinnedProgress = null;
+    }
+    requestRender();
+  }, { passive: true });
+
+  window.addEventListener("resize", measure, { passive: true });
+  window.addEventListener("blur", resetPointer);
+  document.documentElement.addEventListener("pointerleave", resetPointer);
+  systemMotion.addEventListener("change", resetPointer);
+  finePointer.addEventListener("change", resetPointer);
+
+  window.addEventListener("pointermove", (event) => {
+    if (!pointerEnabled() || event.pointerType === "touch" || document.querySelector("dialog[open]")) return;
+    pointer.x = clamp(2 * event.clientX / viewport.width - 1, -1, 1);
+    pointer.y = clamp(2 * event.clientY / viewport.height - 1, -1, 1);
+    requestRender();
+  }, { passive: true });
+
+  async function boot() {
+    measure();
+    const requested = query.get("p");
+    if (requested !== null && requested.trim() && Number.isFinite(Number(requested))) {
+      history.scrollRestoration = "manual";
+      seek(clamp(Number(requested)));
+    }
+
+    cancelAnimationFrame(frameRequest);
+    render();
+
+    if (!screenshot) {
+      loader.hidden = false;
+      const poster = shots[0].planes.filter((img) => !img.classList.contains("character"));
+      await withTimeout(Promise.all(poster.map(loadPlane)), 2800);
+      loader.hidden = true;
+      void warmShots();
+      return;
+    }
+
+    loader.hidden = true;
+    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    await withTimeout(Promise.all([...activeShots.map(loadShot), fontsReady]), 4000);
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    cancelAnimationFrame(frameRequest);
+    render();
+    window.__QA_TEXT_BOXES__ = textBoxes();
+    document.body.id = "screenshot-ready";
+    void warmShots();
+  }
+
+  void boot();
+})();
+</script>
+</body>
+</html>
